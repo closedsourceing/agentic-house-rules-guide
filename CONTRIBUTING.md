@@ -79,7 +79,7 @@ Add a line to [LESSONS.md](LESSONS.md). First write a test that fails because of
 
 ## Change an agent file
 
-`AGENTS.md`, the prompt of the approval screen and the rule template tell agents what to do. A small change can have a large effect, so they are treated like code:
+`AGENTS.md`, the prompt and the `RULES.md` of the approval screen, and the rule templates tell agents what to do. A small change can have a large effect, so they are treated like code:
 
 1. Change the file.
 2. Test it. `python3 .github/agent_tests.py` explains how. Use `--without` to see whether the file makes a difference at all, or `--without "some words"` to test a single rule.

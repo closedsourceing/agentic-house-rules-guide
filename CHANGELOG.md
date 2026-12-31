@@ -2,6 +2,11 @@
 
 What changed for readers, newest version first. How versions work: [CONTRIBUTING.md](CONTRIBUTING.md#versions).
 
+## 0.33.0 - 2026-12-31
+
+- **A short task, and a file with the rules:** `RULES.md` says what must stay true in one part of the system, and how work on it is graded. With a template, and a real one for the approval screen
+- Not tested yet: whether it improves the results of an agent
+
 ## 0.32.0 - 2026-12-30
 
 - **The front page starts with one question** that you can try now: what should an organization do with agentic AI, and who does what?
