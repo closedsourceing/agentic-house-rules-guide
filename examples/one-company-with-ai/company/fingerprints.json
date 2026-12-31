@@ -1,0 +1,26 @@
+{
+  "documents/how-we-work.md": {
+    "checked": "2026-12-01",
+    "sha256": "39a766e685542cf5f503b9c2f99bb226946291beb8b369728ced6381e2585975"
+  },
+  "documents/releases.md": {
+    "checked": "2026-12-03",
+    "sha256": "f7d74368e51751729f47b592c031b9bc4b1dc5b9c251822cd5ef24983c31c507"
+  },
+  "documents/crane-calendar.md": {
+    "checked": "2026-11-20",
+    "sha256": "58fd0c47d4c5b8078b0dfe6f5d856d9c08c0b6da6643d89ebc18b0b90c274817"
+  },
+  "documents/data-protection.md": {
+    "checked": "2026-10-15",
+    "sha256": "b0ff18bb0c5902aff435207fcfd9a70b15f519ffc044062a7b91e6c271dd35d5"
+  },
+  "documents/support.md": {
+    "checked": "2026-12-10",
+    "sha256": "7d851c2ac144ddc2b84d0e7044ae7e7d51430fadbd8fbf8023bb48b5800c4fa3"
+  },
+  "documents/site-diary.md": {
+    "checked": "2024-02-01",
+    "sha256": "e079e48793dcd871f21bd9ea3ac968aa07a5164c257f6e7b4a932372e884b08c"
+  }
+}

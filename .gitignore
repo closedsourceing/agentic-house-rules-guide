@@ -1,0 +1,7 @@
+bin/
+obj/
+*.feature.cs
+__pycache__/
+.obsidian/*
+!.obsidian/app.json
+!.obsidian/graph.json

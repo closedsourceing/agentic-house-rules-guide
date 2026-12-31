@@ -1,0 +1,57 @@
+{
+  "showOrphans": true,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showArrow": true,
+  "colorGroups": [
+    {
+      "query": "path:docs/1-",
+      "color": {
+        "a": 1,
+        "rgb": 5021552
+      }
+    },
+    {
+      "query": "path:docs/2-",
+      "color": {
+        "a": 1,
+        "rgb": 3900150
+      }
+    },
+    {
+      "query": "path:docs/3-",
+      "color": {
+        "a": 1,
+        "rgb": 14711359
+      }
+    },
+    {
+      "query": "path:docs/4-",
+      "color": {
+        "a": 1,
+        "rgb": 11032055
+      }
+    },
+    {
+      "query": "path:docs/5-",
+      "color": {
+        "a": 1,
+        "rgb": 13934615
+      }
+    },
+    {
+      "query": "path:docs/templates",
+      "color": {
+        "a": 1,
+        "rgb": 9080728
+      }
+    },
+    {
+      "query": "path:examples",
+      "color": {
+        "a": 1,
+        "rgb": 14042475
+      }
+    }
+  ]
+}

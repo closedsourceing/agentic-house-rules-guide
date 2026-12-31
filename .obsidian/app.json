@@ -1,0 +1,12 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [
+    "examples/same-code-different-docs/docs-outdated/",
+    "examples/same-code-different-docs/docs-reviewed/",
+    "examples/same-code-different-docs/code/",
+    "examples/one-company-with-ai/company/",
+    "examples/one-company-with-ai/company-from-outside/"
+  ]
+}

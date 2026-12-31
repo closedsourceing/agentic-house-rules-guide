@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Reqnroll.xUnit" Version="3.3.4" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <Content Include="RealAgent/agent-prompt.txt" Link="agent-prompt.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="ApprovalScreen/real-answers.json" Link="real-answers.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../src/App/App.csproj" />
+  </ItemGroup>
+</Project>

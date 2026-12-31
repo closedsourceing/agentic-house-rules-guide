@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  REQNROLL_TELEMETRY_ENABLED: "0"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Fixed commits, so that nobody can change these actions without us noticing.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # to compare with the version before the change
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: The checks notice mistakes
+        run: python3 .github/test_quality.py
+
+      - name: The alarm rings when it should
+        run: python3 .github/test_alarm.py
+
+      - name: The guardrails of the organization check
+        run: python3 .github/test_organization_check.py
+
+      - name: Links, knowledge graph, agent files and versions
+        run: python3 .github/quality.py
+
+      - name: Code did not change without its page
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            python3 .github/quality.py changed "$BASE"
+          else
+            echo "Nothing to compare with."
+          fi
+
+      - name: Signals for the reviewer
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            python3 .github/quality.py signals "$BASE"
+          else
+            echo "Nothing to compare with."
+          fi
+
+      # The agent tests are skipped here, because they need a model and cost money.
+      - name: Rules of the approval screen
+        run: dotnet test examples/approval-screen/tests
+
+      - name: Code of the documentation example
+        run: dotnet test examples/same-code-different-docs/code/tests

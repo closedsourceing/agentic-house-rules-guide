@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same page, five steps</title>
+<!-- One page in six versions. Step 0 is bad on purpose, see ../README.md. Do not fix it.
+     Each step adds one class to <body>: text, colour, graphics, fonts, personality. -->
+<style>
+  @font-face { font-family: Stencil; src: url(black-ops-one.woff2) }
+  @font-face { font-family: "National Park"; src: url(national-park.woff2); font-weight: 200 800 }
+  * { box-sizing: border-box; margin: 0 }
+  body { font: 17px/1.5 Inter, system-ui, sans-serif; background: #fff }
+  button { font: inherit; cursor: pointer }
+
+  /* The bar around the page */
+  .bar { padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; color: #222; font: 15px/1.4 system-ui, sans-serif }
+  .bar button { border: 1px solid #999; background: none; padding: 7px 12px }
+  .bar button[aria-pressed=true] { background: #222; color: #fff }
+  .bar p { flex-basis: 100% }
+
+  /* Layout, shared by all steps */
+  .page { position: relative; overflow: hidden; min-height: 860px; background: var(--back); color: var(--front) }
+  .page > * { position: relative; padding-inline: max(28px, calc(50% - 580px)) }
+  nav { display: flex; gap: 28px; align-items: center; padding-block: 22px }
+  nav strong { margin-right: auto; font-size: 21px }
+  .hero { padding-block: 60px 48px; text-align: center }
+  h1 { font-size: 62px; line-height: 1.06; letter-spacing: -.03em; font-weight: 750 }
+  h1 span { display: block }
+  .lead { max-width: 600px; margin: 22px auto 30px; font-size: 19px; color: var(--quiet) }
+  .action, .second { border: 0; padding: 14px 26px; font-weight: 650; margin: 0 5px 10px 0 }
+  .badge { display: inline-block; font-size: 14px; margin-bottom: 20px }
+  .new, .wall, .steps { display: none }
+  .text .new { display: inline } .text .old { display: none }
+
+  /* Colour: slop first, then the choice */
+  body:not(.colour) { --back: #0b0a1f; --front: #fff; --quiet: #a9a6c9; --line: #ffffff24; --panel: #ffffff12; --mark: #a78bfa }
+  body.colour { --back: #4c5b43; --front: #f3f6ec; --quiet: #d8dfcd; --line: #f3f6ec55; --panel: #57684d; --mark: #f6c62d }
+  body:not(.colour) h1 span { background: linear-gradient(90deg, #a78bfa, #ec4899, #60a5fa); -webkit-background-clip: text; color: transparent }
+  body:not(.colour) .action { background: linear-gradient(90deg, #7c3aed, #ec4899); color: #fff; box-shadow: 0 0 34px #a855f799 }
+  body:not(.colour) .badge { border: 1px solid #a855f7; border-radius: 99px; padding: 5px 15px }
+  .colour .action { background: var(--mark); color: #1d2318 }
+  .colour h1 span { color: var(--quiet) }
+  .second { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px var(--line) }
+
+  /* Graphics: blobs, glass, a dashboard and six cards */
+  .blob { position: absolute; width: 460px; height: 460px; padding: 0; border-radius: 50%; filter: blur(80px); opacity: .55; background: #6d28d9; left: -120px; top: -140px }
+  .blob + .blob { background: #2563eb; left: auto; right: -100px; top: 90px }
+  .colour .blob { background: #75876a }
+  body:not(.graphics) :is(.action, .second) { border-radius: 99px }
+  .glass { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; backdrop-filter: blur(12px); padding: 20px; text-align: left }
+  .dashboard { max-width: 720px; margin: 40px auto 0 }
+  .dashboard big { display: block; font-size: 32px; font-weight: 700 }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; padding-bottom: 60px }
+  .cards .glass { text-align: center }
+  .cards i { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 12px; font-style: normal; background: linear-gradient(135deg, #7c3aed, #3b82f6) }
+  .colour .cards i { background: none; filter: grayscale(1) }
+  .cards p, .steps p { color: var(--quiet); font-size: 16px }
+
+  .graphics :is(.blob, .dashboard, .cards, .badge .old) { display: none }
+  .graphics .hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 40px; align-items: center; text-align: left; padding-block: 26px 40px }
+  .graphics .lead { margin-inline: 0 }
+  .graphics .wall { display: block; width: 100%; margin-right: -60px }
+  .graphics .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-block: 26px 56px }
+  .steps div { border-top: 2px solid var(--line); padding-top: 14px }
+  .steps h2 { font-size: 21px }
+
+  /* Fonts */
+  .fonts .page { font-family: "National Park", sans-serif; font-weight: 450 }
+  .fonts :is(h1, nav strong, .steps h2, .wall .label) { font-family: Stencil, sans-serif; font-weight: 400; letter-spacing: 0 }
+  .fonts h1 { font-size: 66px; line-height: 1.02 }
+  .fonts nav strong { font-size: 28px; line-height: 1 }
+  .fonts .steps h2 { font-size: 25px; line-height: 1.3 }
+  .fonts .lead { font-size: 21px }
+  .fonts :is(.steps p, nav) { font-size: 18px }
+  .fonts .action { font-size: 19px }
+
+  /* The wall. A painted outline means: a tool belongs here. */
+  .wall { --paint: #dfe6d3; --steel: #252b23; --dark: #252b23; --grip: #252b23 }
+  .wall .outline { --steel: var(--paint); --dark: var(--paint); --grip: var(--paint); --glass: var(--paint); stroke: var(--paint); stroke-width: 11; stroke-linejoin: round }
+  .wall .label { font-size: 21px; font-weight: 700; fill: var(--front) }
+  .wall .state { font-size: 16px; fill: var(--front) }
+  .wall .fun { display: none }
+  .personality .wall { --steel: #b9c2bd; --dark: #252b23; --grip: #f6c62d; --glass: #a9d36a }
+  .personality .wall .fun { display: inline }
+  .personality .wall .state.noted { display: none }
+  /* The wall is turned towards the text. Tools hang on hooks: they swing once, then they rest. */
+  .personality .wall { transform: perspective(1500px) rotateY(-20deg); box-shadow: 9px 0 0 #36422f, 22px 24px 34px #0005; animation: turn 1s ease-out }
+  .personality :is(.tool, .hung) { rotate: var(--turn); transform-origin: var(--hook); filter: drop-shadow(5px 8px 3px #0006); animation: swing 2.4s ease-out }
+  .personality .tool:hover { animation: nudge 1.2s ease-out }
+  @keyframes turn { from { transform: perspective(1500px) rotateY(0); box-shadow: 0 0 0 #36422f, 0 0 0 #0000 } }
+  @keyframes swing { 0% { rotate: 0deg } 20% { rotate: calc(var(--turn) + 9deg) } 45% { rotate: calc(var(--turn) - 5deg) } 70% { rotate: calc(var(--turn) + 2deg) } }
+  @keyframes nudge { 25% { rotate: calc(var(--turn) + 5deg) } 60% { rotate: calc(var(--turn) - 3deg) } }
+  @media (prefers-reduced-motion: reduce) { .personality * { animation: none !important } }
+  .tag text { font: 600 17px "National Park", sans-serif; fill: #252b23 }
+
+  @media (max-width: 860px) {
+    .graphics .hero, .graphics .steps { grid-template-columns: 1fr }
+    .graphics .wall { margin: 0 }
+    h1 { font-size: 42px } .fonts h1 { font-size: 42px }
+    nav span:not(:last-child) { display: none }
+  }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><p id="note" role="status"></p></div>
+
+<div class="page">
+  <div class="blob"></div><div class="blob"></div>
+  <nav><strong><span class="old">✦ </span>Tool Wall</strong>
+    <span><span class="old">Features</span><span class="new">What we lend</span></span>
+    <span><span class="old">Solutions</span><span class="new">Opening hours</span></span>
+    <span><span class="old">Pricing</span><span class="new">Become a member</span></span></nav>
+
+  <section class="hero">
+    <div>
+      <div class="badge"><span class="old">✨ Now with smart AI matching</span><span class="new">The tool library in your street</span></div>
+      <h1><b class="old">Supercharge your projects. <span>Effortlessly.</span></b><b class="new">You need the drill for one afternoon. <span>So borrow it.</span></b></h1>
+      <p class="lead"><span class="old">Harness the power of next-generation sharing to unlock your full potential. It's not just borrowing, it's a movement.</span><span class="new">Look at the wall, reserve what hangs there, and pick it up until seven in the evening. Bring it back within a week.</span></p>
+      <button type="button" class="action"><span class="old">Get started 🚀</span><span class="new">Reserve the drill</span></button><button type="button" class="second"><span class="old">Learn more →</span><span class="new">See all 140 tools</span></button>
+    </div>
+
+    <div class="glass dashboard"><small>Total community savings</small><big>$284,920 <small style="color:var(--mark)">+312%</small></big>
+      <svg viewBox="0 0 600 110" width="100%" fill="none" stroke="var(--mark)" stroke-width="4" aria-hidden="true"><path d="M0 95C80 90 110 60 190 66S300 40 370 48 480 12 600 10"/></svg>
+      <div class="numbers"><div class="glass"><b>10x</b><br>Faster</div><div class="glass"><b>99.9%</b><br>Uptime</div><div class="glass"><b>5,000+</b><br>Makers</div></div></div>
+
+    <svg class="wall" viewBox="0 0 700 640" role="img" aria-label="The tool wall today. Here: drill, hammer, saw, level and spanner. Borrowed, only the painted outline is left: ladder, clamp and mallet.">
+      <defs>
+        <pattern id="holes" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="2.4" fill="#3c4935"/></pattern>
+        <g id="drill"><path fill="var(--grip)" d="M12 0H100Q114 0 114 14V34Q114 46 100 46H56L47 106H10L16 46H12Q0 46 0 34V12Q0 0 12 0Z"/><path fill="var(--dark)" d="M2 102H60Q66 102 66 108V124Q66 130 60 130H2Q-4 130 -4 124V108Q-4 102 2 102ZM54 52H64L60 74H51Z"/><path fill="var(--steel)" d="M114 8L140 13V33L114 38ZM140 20H190L196 23L190 26H140Z"/></g>
+        <g id="hammer"><path fill="var(--steel)" d="M-36 2H-20V-2H16C36 -2 48 8 54 26C42 18 28 18 14 22H-20V20H-36Z"/><path fill="var(--grip)" d="M-7 22H9L12 150Q12 160 1 160T-10 150Z"/></g>
+        <g id="saw"><path fill="var(--steel)" d="M0 0L206 12L206 30L199 37L197 32L190 39L187 33L180 40L178 35L171 42L169 36L162 43L159 38L152 45L150 39L143 46L140 41L133 48L131 42L124 49L122 44L115 51L112 45L105 52L103 47L96 54L94 49L87 56L84 50L77 57L75 52L68 59L66 53L59 60L56 55L49 62L47 56L40 63L37 58L30 65L28 59L21 66L19 61L12 68L9 62L2 69L0 64Z"/><path fill="var(--grip)" fill-rule="evenodd" d="M4 -8L10 66Q-6 82 -32 78Q-54 74 -52 56L-44 40L-58 8Q-60 -8 -42 -8ZM-32 10Q-38 10 -36 18L-26 50Q-24 58 -14 56L-8 54L-12 10Z"/></g>
+        <g id="level"><path fill="var(--grip)" d="M4 0H246Q250 0 250 4V28Q250 32 246 32H4Q0 32 0 28V4Q0 0 4 0Z"/><path fill="var(--glass, var(--paint))" d="M104 8H146V24H104ZM20 8H36V24H20ZM214 8H230V24H214Z"/><path fill="var(--dark)" d="M116 8H118V24H116ZM132 8H134V24H132Z"/></g>
+        <g id="spanner"><path fill="var(--steel)" fill-rule="evenodd" d="M0 -22A22 22 0 0 1 9 20V118C28 126 30 150 17 166L9 160V143L0 137L-9 143V160L-17 166C-30 150 -28 126 -9 118V20A22 22 0 0 1 0 -22ZM0 -11A11 11 0 0 0 0 11A11 11 0 0 0 0 -11Z"/><path fill="var(--grip)" d="M-9 56H9V88H-9Z"/></g>
+        <g id="ladder"><path fill="var(--grip)" d="M0 0H10V300H0ZM74 0H84V300H74ZM4 22h76v9h-76ZM4 63h76v9h-76ZM4 104h76v9h-76ZM4 145h76v9h-76ZM4 186h76v9h-76ZM4 227h76v9h-76ZM4 268h76v9h-76Z"/></g>
+        <g id="clamp"><path fill="var(--grip)" d="M-78 0H-4Q16 0 16 20V122Q16 142 -4 142H-78V116H-14V26H-60V40H-78Z"/><path fill="var(--steel)" d="M-74 82H-64V196H-74ZM-82 72H-56V82H-82ZM-94 192H-44V202H-94Z"/></g>
+        <g id="mallet"><path fill="var(--grip)" d="M-40 0H40V46H-40ZM-8 46H8L10 156H-10Z"/></g>
+      </defs>
+      <rect width="700" height="640" fill="#5d6f52"/><rect width="700" height="640" fill="url(#holes)"/>
+
+      <g transform="translate(56 66)"><use href="#drill" class="outline"/><g class="tool" style="--turn:2deg;--hook:50px 0px"><use href="#drill"/></g><text class="label" x="0" y="168">12 Drill</text></g>
+      <g transform="translate(318 62)"><use href="#hammer" class="outline"/><g class="tool" style="--turn:-3deg;--hook:0px 0px"><use href="#hammer"/></g><text class="label" x="-52" y="194">31 Hammer</text></g>
+      <g transform="translate(452 62)"><use href="#spanner" class="outline" y="22"/><g class="tool" style="--turn:3deg;--hook:0px 22px"><use href="#spanner" y="22"/></g><text class="label" x="-44" y="222">14 Spanner</text></g>
+      <g transform="translate(570 62)"><use href="#ladder" class="outline"/><text class="label" x="-6" y="336">2 Ladder</text><text class="state noted" x="-6" y="357">borrowed</text>
+        <g class="fun tag" transform="translate(-34 100)"><g class="hung" style="--turn:-5deg;--hook:76px -40px"><path d="M76 -40V8" stroke="#252b23" stroke-width="2"/><path fill="#fff" d="M12 0H140L152 12V86H0V12Z"/><circle cx="76" cy="10" r="4" fill="#5d6f52"/><text x="14" y="36">Back Thursday.</text><text x="14" y="56">We are painting</text><text x="14" y="76">the stairs.</text></g></g></g>
+      <g transform="translate(116 306)"><use href="#saw" class="outline"/><g class="tool" style="--turn:2deg;--hook:-40px 0px"><use href="#saw"/></g><text class="label" x="-58" y="118">5 Saw</text></g>
+      <g transform="translate(58 500)"><use href="#level" class="outline"/><g class="tool" style="--turn:-1deg;--hook:125px 0px"><use href="#level"/></g><text class="label" x="0" y="74">17 Level</text></g>
+      <g transform="translate(452 338)"><use href="#clamp" class="outline"/><text class="label" x="-60" y="240">22 Clamp</text><text class="state" x="-60" y="261">borrowed</text></g>
+      <g transform="translate(596 466)"><g transform="scale(.62)"><use href="#mallet" class="outline"/></g><text class="label" x="-40" y="126">9 Mallet</text><text class="state" x="-40" y="147">borrowed</text>
+        <g class="fun" transform="translate(6 26)"><g class="hung" style="--turn:8deg;--hook:0px -5px"><path fill="none" stroke="#252b23" stroke-width="9" d="M26 12C52 6 54 46 24 44"/><path fill="#fff" d="M-30 0H28V52Q28 62 18 62H-20Q-30 62 -30 52Z"/><path fill="#252b23" d="M-33 -5H31V3H-33Z"/></g></g></g>
+    </svg>
+  </section>
+
+  <section class="cards">
+    <div class="glass"><i>⚡</i><h3><span class="old">Lightning Fast</span><span class="new">Reserve today, fetch today</span></h3><p><span class="old">Leverage cutting-edge tech to streamline your workflow.</span><span class="new">What hangs on the wall is free.</span></p></div>
+    <div class="glass"><i>🛡️</i><h3><span class="old">Bank-Grade Security</span><span class="new">Checked after every loan</span></h3><p><span class="old">Unlock peace of mind with enterprise-grade protection.</span><span class="new">A volunteer tests each tool.</span></p></div>
+    <div class="glass"><i>✨</i><h3><span class="old">AI-Powered</span><span class="new">Ask which drill you need</span></h3><p><span class="old">Harness AI to elevate your productivity.</span><span class="new">Somebody at the counter knows.</span></p></div>
+    <div class="glass"><i>🔗</i><h3><span class="old">Seamless Integration</span><span class="new">Drill bits are included</span></h3><p><span class="old">Connect effortlessly with the tools you love.</span><span class="new">You pay only for what breaks.</span></p></div>
+    <div class="glass"><i>💬</i><h3><span class="old">24/7 Support</span><span class="new">Open until seven</span></h3><p><span class="old">We're with you at every step of the journey.</span><span class="new">Monday to Saturday.</span></p></div>
+    <div class="glass"><i>📊</i><h3><span class="old">Smart Analytics</span><span class="new">One week per loan</span></h3><p><span class="old">Gain actionable insights that drive growth.</span><span class="new">Longer, if nobody is waiting.</span></p></div>
+  </section>
+
+  <section class="steps">
+    <div><h2>1 Reserve it</h2><p>What hangs on the wall is free. An empty outline is borrowed.</p></div>
+    <div><h2>2 Fetch it</h2><p>Monday to Saturday, until seven. Drill bits are included.</p></div>
+    <div><h2>3 Hang it back</h2><p>After a week at the latest. The outline shows you where.</p></div>
+  </section>
+</div>
+
+<script>
+  const steps = [
+    ["Slop", "Nobody decided anything. It could sell any product."],
+    ["Text", "It says what you can do here. The old text would also fit a bank."],
+    ["Colour", "The green of old machines. Yellow has one meaning: you can take it."],
+    ["Graphics", "The wall replaces the invented dashboard. It answers the only question: is my tool there?"],
+    ["Fonts", "Stencil letters, like the numbers painted on tools. The text is made after carved wooden signs."],
+    ["Personality", "Yellow handles, a note from a neighbour, and somebody hung up a mug. The tools swing once, because they hang on hooks."]
+  ];
+  const classes = ["text", "colour", "graphics", "fonts", "personality"];
+
+  function show(step) {
+    document.body.className = classes.slice(0, step).join(" ");
+    document.getElementById("note").textContent = steps[step][1];
+    document.querySelectorAll("#bar button").forEach((button, index) => button.setAttribute("aria-pressed", index === step));
+    history.replaceState(null, "", `#${step}`);
+  }
+
+  steps.forEach(([name], index) => {
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: `${index} ${name}` });
+    button.onclick = () => show(index);
+    document.getElementById("note").before(button);
+  });
+  show(Math.min(Math.max(parseInt(location.hash.slice(1)) || 0, 0), 5));
+</script>
+</body>
+</html>

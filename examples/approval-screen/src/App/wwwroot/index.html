@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approval screen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Approval screen</h1>
+    <p>The agent proposes. Code checks. People decide.</p>
+  </header>
+  <main>
+    <section aria-labelledby="ask-title">
+      <h2 id="ask-title">1. The agent's answer</h2>
+      <label for="scenario">How does the agent behave?</label>
+      <select id="scenario"></select>
+      <pre id="answer" tabindex="0" aria-label="Raw answer of the agent"></pre>
+      <div class="actions">
+        <button id="send" class="primary">Send to the system</button>
+        <button id="switch"></button>
+      </div>
+      <p id="result" role="status"></p>
+    </section>
+    <section aria-labelledby="pending-title">
+      <h2 id="pending-title">2. Waiting for a person</h2>
+      <div id="pending"></div>
+    </section>
+    <section aria-labelledby="loans-title">
+      <h2 id="loans-title">3. What really happened</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Member</th><th>Due date</th></tr></thead>
+        <tbody id="loans"></tbody>
+      </table>
+      <h3>Log</h3>
+      <ol id="log"></ol>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

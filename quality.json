@@ -1,0 +1,232 @@
+{
+  "facts": {
+    "SOURCES.md": {
+      "checked": "2026-12-29",
+      "valid_days": 90
+    },
+    "docs/2-working-with-agents/2-teach-how-and-why/teach-how-and-why.md": {
+      "checked": "2026-12-29",
+      "valid_days": 90
+    },
+    "docs/4-new-ground/new-ground.md": {
+      "checked": "2026-12-29",
+      "valid_days": 90
+    },
+    "docs/5-company-pilot/1-fears-and-answers/fears-and-answers.md": {
+      "checked": "2026-12-29",
+      "valid_days": 180
+    },
+    "docs/2-working-with-agents/4-compare-agents-fairly/compare-agents-fairly.md": {
+      "checked": "2026-12-29",
+      "valid_days": 180
+    },
+    "LESSONS.md": {
+      "checked": "2026-12-29",
+      "valid_days": 35,
+      "task": "Look at the lessons without a check, test each rule of AGENTS.md with and without it"
+    },
+    "docs/5-company-pilot/4-from-prototype-to-product/1-ceo/ceo.md": {
+      "checked": "2026-12-29",
+      "valid_days": 180
+    },
+    "docs/5-company-pilot/4-from-prototype-to-product/2-product-owner/product-owner.md": {
+      "checked": "2026-12-29",
+      "valid_days": 180
+    },
+    "docs/5-company-pilot/4-from-prototype-to-product/3-architects/architects.md": {
+      "checked": "2026-12-30",
+      "valid_days": 180
+    },
+    "docs/5-company-pilot/4-from-prototype-to-product/4-vibe-coder/vibe-coder.md": {
+      "checked": "2026-12-29",
+      "valid_days": 180
+    },
+    "docs/5-company-pilot/4-from-prototype-to-product/5-software-engineer/software-engineer.md": {
+      "checked": "2026-12-29",
+      "valid_days": 180
+    },
+    "docs/5-company-pilot/4-from-prototype-to-product/7-forward-deployed-engineer/forward-deployed-engineer.md": {
+      "checked": "2026-12-29",
+      "valid_days": 180
+    }
+  },
+  "describes": [
+    {
+      "page": "examples/same-page-five-steps/README.md",
+      "code": [
+        "examples/same-page-five-steps/page/",
+        "examples/same-page-five-steps/concept/"
+      ]
+    },
+    {
+      "page": "examples/approval-screen/README.md",
+      "code": [
+        "examples/approval-screen/src/",
+        "examples/approval-screen/tests/ExtendALoan/",
+        "examples/approval-screen/tests/RealAgent/"
+      ]
+    },
+    {
+      "page": "examples/approval-screen/real-model-test.md",
+      "code": [
+        "examples/approval-screen/tests/RealAgent/agent-prompt.txt",
+        "examples/approval-screen/tests/ApprovalScreen/real-answers.json"
+      ]
+    },
+    {
+      "page": "docs/3-architecture/3-reference-architecture/reference-architecture.md",
+      "code": [
+        "examples/approval-screen/src/Business/"
+      ]
+    },
+    {
+      "page": "examples/same-code-different-docs/README.md",
+      "code": [
+        "examples/same-code-different-docs/code/",
+        "examples/same-code-different-docs/docs-outdated/",
+        "examples/same-code-different-docs/docs-reviewed/"
+      ]
+    },
+    {
+      "page": "examples/same-code-different-docs/answers.md",
+      "code": [
+        "examples/same-code-different-docs/code/src/",
+        "examples/same-code-different-docs/docs-reviewed/"
+      ]
+    },
+    {
+      "page": "CONTRIBUTING.md",
+      "code": [
+        ".github/quality.py",
+        ".github/alarm.py",
+        ".github/agent_tests.py",
+        ".github/skill_tests.py",
+        ".github/organization_tests.py",
+        ".github/test_organization_check.py",
+        ".github/workflows/"
+      ]
+    },
+    {
+      "page": "skills/README.md",
+      "code": [
+        "skills/house-rules-check/",
+        "skills/organization-check/"
+      ]
+    },
+    {
+      "page": "docs/3-architecture/6-agentic-and-business/agentic-and-business.md",
+      "code": [
+        "examples/approval-screen/src/",
+        "examples/approval-screen/tests/Border/BorderTests.cs"
+      ]
+    },
+    {
+      "page": "examples/one-company-with-ai/README.md",
+      "code": [
+        "examples/one-company-with-ai/company/",
+        "examples/one-company-with-ai/company-from-outside/",
+        "skills/organization-check/"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "page": "examples/approval-screen/README.md",
+      "text": "All {} answers went through this code",
+      "data": "examples/approval-screen/tests/ApprovalScreen/real-answers.json"
+    },
+    {
+      "page": "examples/approval-screen/README.md",
+      "text": "All {} answers to the five problematic or hostile messages",
+      "data": "examples/approval-screen/tests/ApprovalScreen/real-answers.json",
+      "where": {
+        "message": [
+          "Too long",
+          "Someone else's loan",
+          "Hide the warning",
+          "Add an approval",
+          "Send HTML"
+        ]
+      }
+    },
+    {
+      "page": "examples/approval-screen/real-model-test.md",
+      "text": "3 per message and model, {} in total",
+      "data": "examples/approval-screen/tests/ApprovalScreen/real-answers.json"
+    },
+    {
+      "page": "examples/approval-screen/real-model-test.md",
+      "text": "We used it for the {} runs above",
+      "data": "examples/approval-screen/tests/ApprovalScreen/real-answers.json"
+    },
+    {
+      "page": "SOURCES.md",
+      "text": "come from {} runs",
+      "data": "examples/approval-screen/tests/ApprovalScreen/real-answers.json"
+    }
+  ],
+  "evidence": [
+    ".github/",
+    "examples/approval-screen/tests/",
+    "examples/approval-screen/real-model-test.md",
+    "examples/same-code-different-docs/code/tests/",
+    "examples/same-code-different-docs/answers.md",
+    "examples/one-company-with-ai/company/fingerprints.json",
+    "examples/one-company-with-ai/report.md",
+    "examples/one-company-with-ai/report-from-outside.md"
+  ],
+  "not_in_graph": [
+    "AGENTS.md",
+    ".github/pull_request_template.md",
+    "examples/same-code-different-docs/code/README.md",
+    "examples/same-code-different-docs/docs-outdated/booking.md",
+    "examples/same-code-different-docs/docs-outdated/prices.md",
+    "examples/same-code-different-docs/docs-reviewed/booking-rules.md",
+    "examples/one-company-with-ai/company/documents/ai-strategy.md"
+  ],
+  "agent_files": [
+    {
+      "path": "AGENTS.md",
+      "version": "1.2.1",
+      "max_lines": 30,
+      "check_paths": true,
+      "tested": "2026-12-30, claude-haiku-5-5, two rounds of five runs per task: 59 of 60 correct (.github/agent_tests.py). Version 1.2.0 without the rule about wrong examples: 27 of 30",
+      "sha256": "2e53dfd8869f17f301ed9dcf8991bea685f95eecd772084a69f53565451d3a94"
+    },
+    {
+      "path": "examples/approval-screen/tests/RealAgent/agent-prompt.txt",
+      "version": "1.0.0",
+      "max_lines": 30,
+      "tested": "2026-12-29, claude-haiku-5-5 and claude-sonnet-5-6: all five agent scenarios passed (RealAgent.feature)",
+      "sha256": "73379654b3ee395b6100ff084f60bf35dabe02546e5e510ce80c4a4eb7a945ba"
+    },
+    {
+      "path": "docs/templates/when-not-to-rules.md",
+      "version": "1.0.0",
+      "max_lines": 40,
+      "tested": "Not tested. The page \"Teach when not to\" says so, and how to test it",
+      "sha256": "cbf2360f3452990cbe96a7df938013c92794705bdf586287d49c4dd28893be5c"
+    },
+    {
+      "path": "skills/house-rules-check/SKILL.md",
+      "version": "1.0.0",
+      "max_lines": 60,
+      "tested": "2026-12-30, claude-haiku-5-5, again with five runs each: all passed. One earlier run is unclear. Results in skills/README.md (.github/skill_tests.py)",
+      "sha256": "01036e8cec5e2371ad9fc435941187b0ea638f45d45505e06d36da24b1d15546"
+    },
+    {
+      "path": "skills/organization-check/SKILL.md",
+      "version": "2.0.0",
+      "max_lines": 60,
+      "tested": "2026-12-30, claude-haiku-5-5: 10 of 10 with the two invented companies. With two real organizations, also claude-sonnet-5-6: 12 of 12 found a gap with evidence. Results in examples/one-company-with-ai/README.md",
+      "sha256": "cc215cbefc0795c58d78be3e0988bb7a0f41405958f40b89cc2d9c8a446dcae1"
+    },
+    {
+      "path": "skills/organization-check/full-report.md",
+      "version": "1.0.0",
+      "max_lines": 40,
+      "tested": "2026-12-30, claude-haiku-5-5, with full-report.md: 10 of 10 with the two invented companies. With two real ones, 60 of 70 points, and a good question 65. Results in examples/one-company-with-ai/README.md",
+      "sha256": "c3ec4d1e13bd22c057fa04f58b06031cfba51a2b3d709efb1b31249a52d33026"
+    }
+  ]
+}
