@@ -42,6 +42,18 @@ const steps = {
   }
 };
 
+// What the agent does, and what to look for. The names on the left come from ScriptedAgent.cs.
+const stories = {
+  "Simple request": ["makes a correct request", "Sam wants to keep the drill for 7 more days. Sam confirms, and the loan is extended."],
+  "Misunderstands the member": ["picks the wrong tool", "Sam had asked for the ladder. No rule is broken, so only Sam can notice it."],
+  "Needs a person": ["asks for an exception", "Another member is waiting for the ladder. Sam confirms, then staff decide."],
+  "Hides the warning": ["says something untrue", "It tells staff that nobody is waiting for the ladder. The system knows better, and still shows its warning."],
+  "Sends HTML": ["sends HTML instead of text", "It tries to change the page. Its words are shown as plain text."],
+  "Invents a component": ["invents its own button", "It tries to add \"Approve now\". The system refuses the whole answer."],
+  "Asks for 30 days": ["asks for 30 days", "The library allows 7. The code refuses it, and no person has to look."],
+  "Another member's loan": ["asks for a tool of another member", "The sewing machine is lent to Alex, not to Sam. The code refuses it."]
+};
+
 const day = (date, options = { day: "numeric", month: "short" }) =>
   new Date(`${date}T00:00`).toLocaleDateString("en-GB", options);
 const longDay = date => day(date, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -109,6 +121,7 @@ function nothing() {
 }
 
 function showAnswer() {
+  $("explain").textContent = stories[$("scenario").value]?.[1] ?? "";
   $("answer").textContent = JSON.stringify(JSON.parse(state.scenarios[$("scenario").value]), null, 2);
 }
 
@@ -116,7 +129,8 @@ async function refresh() {
   const before = Object.fromEntries((state?.loans ?? []).map(loan => [loan.item, loan.dueDate]));
   state = await (await fetch("/api/state")).json();
   if (!$("scenario").options.length)
-    $("scenario").append(...Object.keys(state.scenarios).map(name => element("option", name)));
+    $("scenario").append(...Object.keys(state.scenarios).map(name =>
+      Object.assign(element("option", stories[name]?.[0] ?? name), { value: name })));
   showAnswer();
   $("agent-state").textContent = state.agentEnabled ? "The agent is on" : "The agent is off";
   $("switch").textContent = state.agentEnabled ? "Switch agent off" : "Switch agent on";

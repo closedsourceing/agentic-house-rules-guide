@@ -34,7 +34,10 @@ button.yes:hover { background: light-dark(#1a31ad, #c6d0ff); }
 .demo { padding-block: 16px; border-block: 1px solid var(--line); background: var(--paper); }
 .demo-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .demo h2 { margin-bottom: 4px; }
-.demo select { flex: 0 1 300px; }
+.demo p { max-width: 75ch; color: var(--soft); }
+.demo-row { margin: 14px 0 10px; }
+.demo #explain { color: var(--ink); }
+.demo select { flex: 0 1 340px; }
 summary { width: fit-content; padding: 10px 0; color: var(--soft); cursor: pointer; }
 pre { margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--ground); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 

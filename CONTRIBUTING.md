@@ -140,10 +140,10 @@ To publish a version, add it at the top of [CHANGELOG.md](CHANGELOG.md) and crea
 
 ## The website
 
-[The website](https://closedsourceing.github.io/agentic-house-rules-guide/) is one page, [`site/index.html`](site/index.html). It says what this guide is for, and links to the pages here. It needs no build: open the file in a browser to see a change.
+[The website](https://closedsourceing.github.io/agentic-house-rules-guide/) is one file, [`site/index.html`](site/index.html), with three menu points: what the guide is, a piece from each chapter, and the example. It needs no build: open the file in a browser to see a change.
 
 - `website.yml` publishes the folder `site/` when it changes on `main`. Nothing else is published.
-- **The page repeats some sentences of the front page.** If you change the question, the house rules, the roles or a test result in [README.md](README.md), change them there too. No check compares the two texts.
+- **The page repeats some sentences of the front page.** If you change the question, the house rules, the roles or a test result in [README.md](README.md), or one of the pieces from the chapters, change them there too. No check compares the two texts.
 - **It has a small copy of the approval screen,** with three fixed answers. If you change that screen or its data, change the copy too.
 - Red is for warnings and refusals of the system, blue is for what a person can press, and a dashed box is for the words of the agent. The approval screen uses the same colours.
 - Font: [Schibsted Grotesk](site/schibsted-grotesk-LICENSE.txt), under the SIL Open Font License. It is in the folder, so the page loads nothing from other servers.

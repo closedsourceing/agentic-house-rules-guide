@@ -15,12 +15,14 @@
     <p class="agent"><span id="agent-state"></span> <button id="switch"></button></p>
   </header>
   <section class="demo" aria-labelledby="ask-title">
-    <h2 id="ask-title">Play the agent</h2>
+    <h2 id="ask-title">Choose what the agent sends</h2>
+    <p>An invented library lends tools. Its members ask an AI agent if they can keep one for longer. Most answers here are wrong on purpose.</p>
     <div class="demo-row">
-      <label for="scenario">What does it send?</label>
+      <label for="scenario">The agent</label>
       <select id="scenario"></select>
       <button id="send">Send to the system</button>
     </div>
+    <p id="explain"></p>
     <details>
       <summary>Show the raw answer</summary>
       <pre id="answer" tabindex="0" aria-label="Raw answer of the agent"></pre>

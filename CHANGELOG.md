@@ -4,7 +4,7 @@ What changed for readers, newest version first. How versions work: [CONTRIBUTING
 
 ## 0.34.0 - 2026-12-31
 
-- **A website:** one page that says what this guide is for, with a small demo to try, one example seen by six roles, and what the guide cannot promise
+- **A website:** what this guide is, a useful piece from each chapter, and the approval screen explained step by step, with three mistakes of an agent to try
 - **Approval screen, a new design:** one clear question for each person, buttons that say what will happen, and a clear line between the system and the agent. The rules are the same
 - A new check finds broken links on it
 
