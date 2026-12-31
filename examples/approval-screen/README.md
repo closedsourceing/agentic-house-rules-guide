@@ -17,6 +17,8 @@ dotnet test tests
 
 Open the address shown in the terminal, choose how the agent behaves, and try to break it.
 
+**Do you want an agent to change it?** Name [RULES.md](RULES.md) in your task. It says what must stay true, and how the result is graded.
+
 ## The idea
 
 An approval is worth nothing if the agent controls what the person sees. So the agent chooses **which** facts to show, but it never supplies their **values**.

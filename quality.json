@@ -127,6 +127,14 @@
         "examples/one-company-with-ai/company-from-outside/",
         "skills/organization-check/"
       ]
+    },
+    {
+      "page": "examples/approval-screen/RULES.md",
+      "code": [
+        "examples/approval-screen/src/Business/",
+        "examples/approval-screen/tests/ExtendALoan/ExtendALoan.feature",
+        "examples/approval-screen/tests/Border/BorderTests.cs"
+      ]
     }
   ],
   "numbers": [
@@ -227,6 +235,20 @@
       "max_lines": 40,
       "tested": "2026-12-30, claude-haiku-5-5, with full-report.md: 10 of 10 with the two invented companies. With two real ones, 60 of 70 points, and a good question 65. Results in examples/one-company-with-ai/README.md",
       "sha256": "c3ec4d1e13bd22c057fa04f58b06031cfba51a2b3d709efb1b31249a52d33026"
+    },
+    {
+      "path": "examples/approval-screen/RULES.md",
+      "version": "1.0.0",
+      "max_lines": 50,
+      "tested": "Not tested. The page \"No spec, no code\" and the changelog say so",
+      "sha256": "efede2cd3b8cab3c68677f816122245495eeb3c700749f5609553a59dff7573e"
+    },
+    {
+      "path": "docs/templates/task-rules.md",
+      "version": "1.0.0",
+      "max_lines": 50,
+      "tested": "Not tested. The page \"No spec, no code\" and the changelog say so",
+      "sha256": "b1e0efed09927bab452c6cfca8692d8ee16a984eb98ea761b3eb3bec788aba90"
     }
   ]
 }

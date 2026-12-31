@@ -23,6 +23,27 @@ The last row matters. If every small change needs a full page, people fill in pa
 3. **The spec changes first.** If the plan changes, change the spec, approve it again, and then change the code.
 4. **Every example becomes a check.** Our example application does this with [rules in Gherkin](../../../examples/approval-screen/tests/ExtendALoan/ExtendALoan.feature).
 
+## A short task, and a file with the rules
+
+Some rules are the same for every task in a part of the system. Do not repeat them in each spec. Put them in a file `RULES.md` next to the code, and name it in the task:
+
+```text
+Members can see why a request was refused. The spec is in specs/refusal-reason.md.
+The rules, and how the result is graded, are in RULES.md.
+```
+
+| File | Answers | Changes |
+|---|---|---|
+| `AGENTS.md` | How do we work in this repository? | Rarely |
+| `RULES.md` | What must stay true here, and how is the result graded? | When a rule or a check changes |
+| Spec | What should this one change do? | With every change in behaviour |
+
+**Say how you will grade, and leave the way open.** If you write down each step, you get your own solution back. If you write down the goal and the check, the agent can find a better one, and test its own work.
+
+The idea comes from a [post by Addy Osmani](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) at Anthropic (December 2026). Two of its prompts are only a few lines long and point to a `RULES.md`. The post does not show what is inside, so the content of our [template](../../templates/task-rules.md) and of our [example](../../../examples/approval-screen/RULES.md) is our own.
+
+`RULES.md` is a request too. The tests that it names are the barrier.
+
 ## How to enforce it
 
 A rule that is only written down is a request. So build a barrier:
@@ -38,7 +59,7 @@ A rule that is only written down is a request. So build a barrier:
 
 A reviewer has to judge both. The biggest danger is a long spec that AI wrote and a person approved without reading. That is why it has to fit on one page.
 
-**Not tested yet.** We have not measured whether specs like this improve the results of an agent, and this repository does not have such a check itself yet.
+**Not tested yet.** We have not measured whether specs or a `RULES.md` like this improve the results of an agent, and this repository does not have such a check itself yet.
 
 ## A true story
 
