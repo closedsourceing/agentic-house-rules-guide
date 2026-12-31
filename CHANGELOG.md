@@ -2,6 +2,11 @@
 
 What changed for readers, newest version first. How versions work: [CONTRIBUTING.md](CONTRIBUTING.md#versions).
 
+## 0.34.0 - 2026-12-31
+
+- **A website:** one page that says what this guide is for, who it is for, and what it cannot promise
+- A new check finds broken links on it
+
 ## 0.33.0 - 2026-12-31
 
 - **A short task, and a file with the rules:** `RULES.md` says what must stay true in one part of the system, and how work on it is graded. With a template, and a real one for the approval screen

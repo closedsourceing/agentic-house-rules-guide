@@ -7,6 +7,7 @@ A rule that is only written down is a request. So these rules are checked, on ev
 | Risk | Check | When |
 |---|---|---|
 | A link or a heading does not exist | `quality.py` | Every change |
+| The website links to a page or a heading that does not exist | `quality.py` | Every change |
 | A page that nobody can find | `quality.py`: every page can be reached from the README | Every change |
 | **Code changes, its page does not** | `quality.py changed`: `quality.json` says which page describes which code | Every change |
 | **An agent file changes unnoticed** | `quality.py`: the fingerprint no longer matches the version | Every change |
@@ -136,6 +137,16 @@ The guide uses three numbers, for example 1.4.2:
 - **Third:** corrections
 
 To publish a version, add it at the top of [CHANGELOG.md](CHANGELOG.md) and create a tag with the same number, such as `v1.4.2`. A tag that does not match fails the check.
+
+## The website
+
+[The website](https://closedsourceing.github.io/agentic-house-rules-guide/) is one page, [`site/index.html`](site/index.html). It says what this guide is for, and links to the pages here. It needs no build: open the file in a browser to see a change.
+
+- `website.yml` publishes the folder `site/` when it changes on `main`. Nothing else is published.
+- **The page repeats some sentences of the front page.** If you change the question, the house rules, the roles or a test result in [README.md](README.md), change them there too. No check compares the two texts.
+- Fonts: [Sofia Sans Condensed](site/sofia-sans-condensed-LICENSE.txt) and [Atkinson Hyperlegible](site/atkinson-hyperlegible-LICENSE.txt), both under the SIL Open Font License. They are in the folder, so the page loads nothing from other servers.
+
+**For the owner, once:** in the repository settings, under Pages, choose "GitHub Actions" as the source. Until then, `website.yml` fails.
 
 ## Obsidian
 

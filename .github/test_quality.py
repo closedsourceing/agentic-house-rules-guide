@@ -10,6 +10,7 @@ import agent_tests
 import quality
 
 AGENTS = "Start with `README.md`.\n"
+GITHUB = "https://github.com/someone/guide/blob/main/"
 
 
 class QualityTests(unittest.TestCase):
@@ -19,6 +20,7 @@ class QualityTests(unittest.TestCase):
         self.root = Path(folder.name).resolve()
         self.write("README.md", "# Start\n[a](docs/a.md#one-two)\n")
         self.write("docs/a.md", "## One two\nAll 3 answers\n")
+        self.write("site/index.html", f'<b id="top"></b><a href="#top"></a><a href="{GITHUB}docs/a.md#one-two"></a>')
         self.write("data.json", json.dumps([{"kind": kind} for kind in ("good", "bad", "bad", "worse")]))
         self.write("AGENTS.md", AGENTS)
         self.write("CHANGELOG.md", "## 0.2.0 - 2027-01-02\n## 0.1.0 - 2027-01-01\n")
@@ -48,7 +50,7 @@ class QualityTests(unittest.TestCase):
         self.write("quality.json", json.dumps(self.config))
 
     def test_a_healthy_repository_has_no_errors(self):
-        for check in (quality.check_settings, quality.check_links, quality.check_graph,
+        for check in (quality.check_settings, quality.check_links, quality.check_site, quality.check_graph,
                       quality.check_agent_files, quality.check_versions, quality.check_lessons, quality.check_numbers,
                       quality.check_private):
             self.assertEqual([], check(self.root), check.__name__)
@@ -57,6 +59,11 @@ class QualityTests(unittest.TestCase):
         self.write("docs/README.md", "# Docs\n")
         self.write("README.md", "[a](docs/b.md) [b](docs/a.md#no) [c](docs/)")
         self.assertEqual(3, len(quality.check_links(self.root)))
+
+    def test_broken_links_on_the_website(self):
+        self.write("site/index.html", f'<a href="{GITHUB}docs/b.md"></a><a href="{GITHUB}docs/a.md#no"></a><a href="#no"></a>'
+                                      '<img src="gone.png"><style>src: url(gone.woff2)</style><a href="https://example.com/x"></a>')
+        self.assertEqual(5, len(quality.check_site(self.root)))
 
     def test_a_page_that_nobody_links_to(self):
         self.write("docs/island.md", "# Alone\n")

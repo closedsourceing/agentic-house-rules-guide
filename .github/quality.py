@@ -19,6 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+SITE_LINK = re.compile(r'(?:href|src)="([^"]+)"|url\(([\w./-]+)\)')
+ON_GITHUB = re.compile(r"https://github\.com/[\w-]+/[\w-]+/blob/main/(.+)")
 CODE = re.compile(r"```.*?```", re.DOTALL)
 VERSION = re.compile(r"\d+\.\d+\.\d+")
 EMAIL = re.compile(r"[\w.%+-]+@(?:[\w-]+\.)+[A-Za-z]{2,}")
@@ -67,6 +69,24 @@ def check_links(root: Path) -> list[str]:
                 errors.append(f"{name} (link to README.md, so that Obsidian can follow it)")
             elif anchor and target.suffix == ".md" and anchor not in anchors(target):
                 errors.append(f"{name} (heading not found)")
+    return errors
+
+
+def check_site(root: Path) -> list[str]:
+    """Every link of the website leads to a file and a heading that exist here, or to an address outside."""
+    errors = []
+    site = root / "site/index.html"
+    text = site.read_text("utf-8")
+    for link in sorted({a or b for a, b in SITE_LINK.findall(text)}):
+        on_github = ON_GITHUB.fullmatch(link)
+        if not on_github and is_external(link) or link.startswith("data:"):
+            continue
+        path, _, anchor = (on_github[1] if on_github else link).partition("#")
+        target = (root if on_github else site.parent) / path if path else site
+        if not target.is_file():
+            errors.append(f"site/index.html: {link} (file not found)")
+        elif anchor and (anchor not in anchors(target) if target.suffix == ".md" else f'id="{anchor}"' not in text):
+            errors.append(f"site/index.html: {link} (heading not found)")
     return errors
 
 
@@ -266,7 +286,7 @@ def main(arguments: list[str]) -> int:
     match arguments:
         case []:
             tag = os.environ.get("GITHUB_REF_NAME", "") if os.environ.get("GITHUB_REF_TYPE") == "tag" else ""
-            errors = check_settings(ROOT) or (check_links(ROOT) + check_graph(ROOT) + check_agent_files(ROOT)
+            errors = check_settings(ROOT) or (check_links(ROOT) + check_site(ROOT) + check_graph(ROOT) + check_agent_files(ROOT)
                                               + check_versions(ROOT, tag) + check_lessons(ROOT) + check_numbers(ROOT)
                                               + check_private(ROOT))
         case ["changed", base]:
