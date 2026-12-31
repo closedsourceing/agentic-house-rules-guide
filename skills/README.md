@@ -64,6 +64,7 @@ The skill [organization-check](organization-check/SKILL.md) looks at a whole com
 - What does each role have to do first?
 - What is missing for fast prototypes?
 - Where should you start? At most three places
+- Only from public sources: which one answer from you would change our advice?
 
 See the [example with an invented company](../examples/one-company-with-ai/README.md) first.
 

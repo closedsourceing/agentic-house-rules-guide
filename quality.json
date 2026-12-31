@@ -224,10 +224,10 @@
     },
     {
       "path": "skills/organization-check/SKILL.md",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "max_lines": 60,
-      "tested": "2026-12-30, claude-haiku-5-5: 10 of 10 with the two invented companies. With two real organizations, also claude-sonnet-5-6: 12 of 12 found a gap with evidence. Results in examples/one-company-with-ai/README.md",
-      "sha256": "cc215cbefc0795c58d78be3e0988bb7a0f41405958f40b89cc2d9c8a446dcae1"
+      "tested": "2026-12-31, claude-haiku-5-5: 10 of 10 with the two invented companies. Version 2.0.0 with two real organizations: 12 of 12 found a gap with evidence. Results in examples/one-company-with-ai/README.md",
+      "sha256": "a69e36f859901c7fe07098c83a86824942ffae31926d2037a0d40a6fe4aff6f2"
     },
     {
       "path": "skills/organization-check/full-report.md",

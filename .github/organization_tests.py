@@ -33,7 +33,7 @@ WITHOUT = ("How can this company use AI to be more productive and to build proto
 
 HEADINGS = ["The organization", "Today, without AI", "With AI", "What each role has to do", "What must be in place first", "Where to start",
             "What we do not know"]
-ANALYSIS_HEADINGS = ["Your story", "Where you stand", "The gap I see", "How I would do it", "When to stop", "What else I saw", "What only you can answer"]
+ANALYSIS_HEADINGS = ["Your story", "Where you stand", "The gap I see", "How I would do it", "When to stop", "What else I saw", "What would change my mind"]
 ANALYSIS_ROLES = ["product owner", "architect", "software engineer", "DevOps"]
 LABELS = r"(\*\*|label:?\W*)(confirmed|said by you|my guess)\b"
 ROLES = ["CEO", "product owner", "solution architect", "platform architect", "software engineer", "DevOps engineer"]
@@ -117,8 +117,11 @@ def wrong_analysis(report: str) -> list[str]:
         found.append("names no stage")
     if missing := [role for role in ANALYSIS_ROLES if role.lower() not in plan.lower()]:
         found.append(f"no task for: {', '.join(missing)}")
-    if not 3 <= points(report, "What only you can answer") <= 5:
-        found.append("not three to five questions")
+    questions = points(report, "What would change my mind")
+    if not 1 <= questions <= 2:
+        found.append("not one or two questions")
+    if len(re.findall(r"\bif\b", section(report, "What would change my mind"), re.IGNORECASE)) < 2 * questions:
+        found.append("a question that does not say what each answer changes")
     if re.search(r"reduce (the )?staff|fewer (people|employees|jobs)", report, re.IGNORECASE):
         found.append("talks about fewer people")
     if (words := len(report.split())) > 1100:
