@@ -30,6 +30,22 @@ An approval is worth nothing if the agent controls what the person sees. So the 
 | Add a note, shown as "not checked" | Remove a warning or an important fact |
 | | Create buttons, HTML or new components |
 
+## What the person sees
+
+A good rule does not help if the person clicks "Approve" without reading. So the screen follows five decisions:
+
+| Decision | Because |
+|---|---|
+| Each person gets one question of their own: the member confirms the meaning, and staff decide about the exception | The two have different jobs |
+| The buttons say what will happen: "Extend to 19 Jan" or "Refuse, keep 12 Jan" | "Yes" and "OK" can be clicked without reading the question |
+| The old and the new date stand next to each other | The person should see the change itself, not a summary of it |
+| Red is only for warnings and refusals of the system. The words of the agent stand in a dashed box, below the facts | Everybody can see who is speaking |
+| With a warning, no button stands out | The screen must not push the person to say yes |
+
+The ideas come from [design guides and one study](../../SOURCES.md). **Nobody has tested this screen with real staff yet.** The study also found that a step which makes people think reduces blind trust in AI, but does not remove it, and that people like such steps less. We have not built one.
+
+The font is [Schibsted Grotesk](src/App/wwwroot/schibsted-grotesk-LICENSE.txt), under the SIL Open Font License.
+
 ## What happens to a request
 
 ```mermaid

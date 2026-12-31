@@ -127,13 +127,14 @@ examples/
   same-page-five-steps/     a typical AI-made page, fixed one decision at a time
   one-company-with-ai/      an invented company, today and with AI: what each role has to do first
   approval-screen/          an agent proposes, code checks, people decide (.NET), tested with real models
+site/                       the website: one page that says what this guide is for
 decisions/                  why this repository is built this way
 SOURCES.md                  where the facts come from, and how they were checked
 AGENTS.md                   short instructions for coding agents, with versions and tests
 quality.json                what is checked, and how long facts are valid
 ```
 
-Quick links: [Templates](docs/templates/templates.md) · [Decisions](decisions/decisions.md) · [Sources](SOURCES.md) · [Lessons](LESSONS.md) · [Changelog](CHANGELOG.md) · [How we keep our own rules](CONTRIBUTING.md)
+Quick links: [Website](https://closedsourceing.github.io/agentic-house-rules-guide/) · [Templates](docs/templates/templates.md) · [Decisions](decisions/decisions.md) · [Sources](SOURCES.md) · [Lessons](LESSONS.md) · [Changelog](CHANGELOG.md) · [How we keep our own rules](CONTRIBUTING.md)
 
 ## About this guide
 

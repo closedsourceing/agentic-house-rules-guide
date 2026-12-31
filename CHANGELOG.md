@@ -2,6 +2,12 @@
 
 What changed for readers, newest version first. How versions work: [CONTRIBUTING.md](CONTRIBUTING.md#versions).
 
+## 0.34.0 - 2026-12-31
+
+- **A website:** what this guide is, a useful piece from each chapter, and the approval screen explained step by step, with three mistakes of an agent to try
+- **Approval screen, a new design:** one clear question for each person, buttons that say what will happen, and a clear line between the system and the agent. The rules are the same
+- A new check finds broken links on it
+
 ## 0.33.0 - 2026-12-31
 
 - **A short task, and a file with the rules:** `RULES.md` says what must stay true in one part of the system, and how work on it is graded. With a template, and a real one for the approval screen
