@@ -4,7 +4,8 @@ What changed for readers, newest version first. How versions work: [CONTRIBUTING
 
 ## 0.34.0 - 2026-12-31
 
-- **A website:** one page that says what this guide is for, who it is for, and what it cannot promise
+- **A website:** one page that says what this guide is for, with a small demo to try, one example seen by six roles, and what the guide cannot promise
+- **Approval screen, a new design:** one clear question for each person, buttons that say what will happen, and a clear line between the system and the agent. The rules are the same
 - A new check finds broken links on it
 
 ## 0.33.0 - 2026-12-31

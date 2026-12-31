@@ -144,7 +144,10 @@ To publish a version, add it at the top of [CHANGELOG.md](CHANGELOG.md) and crea
 
 - `website.yml` publishes the folder `site/` when it changes on `main`. Nothing else is published.
 - **The page repeats some sentences of the front page.** If you change the question, the house rules, the roles or a test result in [README.md](README.md), change them there too. No check compares the two texts.
-- Fonts: [Sofia Sans Condensed](site/sofia-sans-condensed-LICENSE.txt) and [Atkinson Hyperlegible](site/atkinson-hyperlegible-LICENSE.txt), both under the SIL Open Font License. They are in the folder, so the page loads nothing from other servers.
+- **It has a small copy of the approval screen,** with three fixed answers. If you change that screen or its data, change the copy too.
+- Red is for warnings and refusals of the system, blue is for what a person can press, and a dashed box is for the words of the agent. The approval screen uses the same colours.
+- Font: [Schibsted Grotesk](site/schibsted-grotesk-LICENSE.txt), under the SIL Open Font License. It is in the folder, so the page loads nothing from other servers.
+- The design ideas and their sources are in [SOURCES.md](SOURCES.md).
 
 **For the owner, once:** in the repository settings, under Pages, choose "GitHub Actions" as the source. Until then, `website.yml` fails.
 

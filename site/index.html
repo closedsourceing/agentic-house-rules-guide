@@ -11,240 +11,300 @@
 <meta property="og:url" content="https://closedsourceing.github.io/agentic-house-rules-guide/">
 <meta property="og:image" content="https://closedsourceing.github.io/agentic-house-rules-guide/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23173b82'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%23fff'/%3E%3Cpath d='M14 14h4l2 11h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340d9'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <style>
-/* The place: the stairwell of an old apartment house.
-   Blue enamel is a rule. Brass is something you can press. Green is the house. */
-@font-face { font-family: Sign; src: url(sofia-sans-condensed-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: Text; src: url(atkinson-hyperlegible-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Text; src: url(atkinson-hyperlegible-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-:root { --wall: #e6ebe5; --house: #1f4a3d; --ink: #16241f; --soft: #465a52; --line: #b3c1b8; --enamel: #173b82; --brass: #d9a93b; --brass-dark: #8a6312; color-scheme: light; }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.125rem/1.55 Text, Verdana, sans-serif; }
-h1, h2, h3 { font-family: Sign, "Arial Narrow", sans-serif; font-weight: 800; line-height: 1.02; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(2.65rem, 6.2vw, 5rem); }
+/* The same language as the approval screen in examples/.
+   Red: a rule of the system speaks. Blue: a person can press it. Dashed: the agent says it, nobody checked it. */
+@font-face { font-family: "Schibsted Grotesk"; src: url(schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { color-scheme: light; --ink: #14171f; --soft: #565d6d; --line: #d9dce3; --ground: #f3f4f6; --blue: #2340d9; --stop: #a81e15; --stop-ground: #fdecea; --done: #14653a; --done-ground: #e5f5eb; --side: max(20px, calc(50vw - 560px)); }
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 6.4vw, 4.5rem); line-height: 1.02; font-weight: 800; }
 h1 span { display: block; }
-h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); }
-p { margin: 0; max-width: 62ch; text-wrap: pretty; }
-ul, ol { list-style: none; margin: 0; padding: 0; }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; text-underline-offset: 4px; }
-a:hover { text-decoration-color: var(--brass-dark); }
-:focus-visible { outline: 3px solid var(--enamel); outline-offset: 3px; }
-.in { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
-.button { display: inline-block; background: var(--brass); color: var(--ink); font: 700 1.125rem/1.2 Text, Verdana, sans-serif; padding: .85rem 1.3rem; border: 0; border-radius: 4px; text-decoration: none; box-shadow: 0 3px 0 var(--brass-dark); cursor: pointer; }
-.button:hover { background: #e5b94f; }
-.button:active { transform: translateY(3px); box-shadow: none; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.08; font-weight: 800; }
+h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); line-height: 1.18; }
+h4 { font-size: 1.125rem; line-height: 1.3; }
+p { max-width: 64ch; text-wrap: pretty; }
+a { color: var(--blue); text-underline-offset: 3px; }
+img { display: block; width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border: 1px solid #8b92a1; border-radius: 9px; background: #fff; color: var(--ink); font-weight: 650; text-decoration: none; }
+.btn:hover { border-color: var(--ink); }
+.btn.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.main:hover { background: #1a31ad; }
+section { padding: clamp(64px, 9vw, 112px) var(--side) 0; }
+section > h2 + p { margin-top: 14px; color: var(--soft); font-size: 1.125rem; }
 
-.top { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; align-items: baseline; padding: 1.25rem 0; }
-.top b { margin-right: auto; }
+.hero { padding: 0 var(--side); background: linear-gradient(var(--blue) calc(100% - 200px), #fff 0); color: #fff; }
+.hero :focus-visible { outline-color: #fff; } .window :focus-visible { outline-color: var(--blue); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 20px 0; }
+nav b { margin-right: auto; } nav a { color: #fff; text-decoration: none; } nav a:hover { text-decoration: underline; }
+.lead { padding: clamp(36px, 6vw, 72px) 0 clamp(36px, 5vw, 56px); text-align: center; }
+.lead p { margin: 22px auto 30px; max-width: 40rem; font-size: 1.25rem; line-height: 1.45; }
+.lead div { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.lead .btn { border-color: #fff; } .lead .ghost { background: none; color: #fff; } .lead .ghost:hover { background: #1a31ad; border-color: #fff; }
 
-/* The wall stops, the green paint begins, and the door stands in front of both. */
-.hall { background: linear-gradient(var(--wall) calc(100% - 9rem), #14352b 0, #14352b calc(100% - 8.6rem), var(--house) 0); }
-.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
-.say { align-self: center; padding: 1.5rem 0 12rem; }
-.say p { font-size: 1.3rem; margin: 1.6rem 0 2rem; max-width: 34rem; }
-.do { display: flex; flex-wrap: wrap; gap: 1.1rem 1.75rem; align-items: center; }
-.door { display: block; width: 100%; max-width: 25rem; margin-inline: auto; }
+.window { background: #fff; color: var(--ink); border-radius: 16px; box-shadow: 0 0 0 1px #14171f1a, 0 24px 60px #10163a38; overflow: hidden; }
+.choose { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px clamp(16px, 3vw, 28px); border-bottom: 1px solid var(--line); }
+.choose span { margin-right: 6px; color: var(--soft); }
+.choose button { min-height: 44px; padding: 6px 16px; border: 1px solid #8b92a1; border-radius: 9px; background: #fff; font-weight: 600; }
+.choose button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); min-height: 440px; }
+.demo > div { padding: clamp(18px, 3vw, 32px); }
+.sends { background: var(--ground); border-right: 1px solid var(--line); }
+.cap { margin-bottom: 14px; color: var(--soft); font-size: 15px; }
+.said { padding: 14px 16px; border: 1px dashed #8b92a1; border-radius: 10px; background: #fff; }
+.sends dl { margin-top: 18px; } .sends dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+dt { color: var(--soft); } .sends dd { font-weight: 600; }
+.gets h3 { margin-bottom: 16px; }
+.warn { display: flex; gap: 12px; margin-bottom: 20px; padding: 13px 16px; border-radius: 10px; background: var(--stop-ground); color: var(--stop); font-weight: 700; }
+.warn::before { content: "!"; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--stop); color: #fff; text-align: center; line-height: 26px; }
+.warn small { display: block; font-size: 15px; font-weight: 400; }
+.dates { display: flex; flex-wrap: wrap; gap: 8px 32px; } .dates dt { font-size: 15px; } .dates dd { font-size: 1.4rem; font-weight: 700; } .dates div:first-child dd { color: var(--soft); font-weight: 500; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.end { padding: 18px 20px; border-radius: 10px; background: var(--ground); } .end.stop { background: var(--stop-ground); color: var(--stop); } .end.done { background: var(--done-ground); color: var(--done); }
+.end + p { margin: 18px 0; }
+.under { padding-top: 16px; color: var(--soft); font-size: 15px; }
 
-.proof { background: var(--house); color: #fff; padding: 2.5rem 0 4rem; }
-.proof .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
-.proof h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
-.tally { width: 100%; max-width: 30rem; height: auto; display: block; margin-bottom: 1.1rem; }
-.tally path { stroke-width: 3; stroke-linecap: round; }
-.tried { stroke: var(--brass); } .left { stroke: #7fa394; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 20px; }
+.tabs button { min-height: 44px; padding: 8px 16px; border: 1px solid #8b92a1; border-radius: 9px; background: #fff; font-weight: 600; }
+.tabs button:hover { border-color: var(--ink); }
+.tabs button[aria-selected=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(24px, 5vw, 56px); align-items: center; min-height: 460px; padding: clamp(20px, 4vw, 44px); border-radius: 16px; background: var(--ground); }
+.panel[hidden] { display: none; }
+.job p { margin: 14px 0 20px; } .more { font-weight: 650; }
+.sheet { padding: clamp(20px, 3vw, 32px); border-radius: 12px; background: #fff; box-shadow: 0 1px 2px #14171f26, 0 12px 32px #14171f12; }
+.sheet h4 { font-size: 1.3rem; letter-spacing: -.01em; margin-bottom: 16px; }
+.sheet dl div { padding: 11px 0; border-top: 1px solid var(--line); } .sheet dt { font-size: 15px; } .sheet dd { font-weight: 600; }
+.scenario li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); padding: 9px 0; font-size: 1.1rem; } .scenario b { color: var(--blue); }
+.foot { margin-top: 18px; color: var(--soft); font-size: 16px; }
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.parts > div { padding: 18px 16px; } .parts h4 { margin-bottom: 6px; } .parts .foot { grid-column: 1 / -1; }
+.agentic { border: 1px dashed #8b92a1; border-right: 0; border-radius: 10px 0 0 10px; } .border { background: var(--ink); color: #fff; } .business { background: #e6eaff; border-radius: 0 10px 10px 0; }
+.checks li { display: flex; gap: 12px; padding: 9px 0; } .checks li::before { content: "✓"; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--done-ground); color: var(--done); text-align: center; line-height: 26px; font-weight: 800; }
+.checks .open { font-weight: 700; } .checks .open::before { content: ""; background: #fff; border: 2px solid var(--ink); }
+.line li { position: relative; padding: 0 0 18px 34px; } .line li:last-child { padding-bottom: 0; } .line b { display: block; }
+.line li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); } .line li:last-child::before { background: #fff; border: 2px solid var(--blue); }
+.line li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 20px; bottom: -6px; width: 2px; background: var(--blue); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .pair img { border-radius: 10px; } figcaption { margin-top: 10px; font-size: 16px; color: var(--soft); }
 
-section { padding: clamp(3.5rem, 8vw, 6rem) 0 0; }
-section h2 + p { margin-top: 1rem; }
+.rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 36px; }
+.rules li { padding-top: 16px; border-top: 3px solid var(--ink); } .rules h3 { margin-bottom: 8px; }
+.where { margin-top: 28px; border-bottom: 1px solid var(--line); }
+.where a { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2px 32px; padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.where b { color: var(--blue); } .where a:hover b { text-decoration: underline; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px clamp(24px, 5vw, 56px); align-items: center; }
+.ask p { margin-top: 14px; }
+.ask blockquote { margin-bottom: 22px; font-size: 1.125rem; }
+.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(24px, 5vw, 56px); margin-top: 36px; }
+.fig { font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.bar { display: flex; gap: 3px; margin: 16px 0; } .bar i { flex: 1; height: 22px; border-radius: 2px; background: var(--line); } .bar .on { background: var(--stop); } .proof li + li .on { background: var(--blue); }
+.also { margin-top: 36px; }
+.limits { margin-top: clamp(64px, 9vw, 112px); padding-block: clamp(48px, 7vw, 80px) 32px; background: var(--ink); color: #fff; }
+.limits ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 5vw, 56px); margin-top: 28px; }
+.limits a { color: #fff; } .limits :focus-visible { outline-color: #fff; }
+footer { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 56px; padding-top: 22px; border-top: 1px solid #4a5060; } footer span { margin-right: auto; }
 
-/* The doorbell panel */
-.bells { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.6rem; margin-top: 2rem; background: #c5ccc6; border: 1px solid #98a59d; border-radius: 8px; padding: clamp(.8rem, 2.5vw, 1.8rem); box-shadow: inset 0 2px 0 #e9eeea, 0 4px 0 #98a59d; }
-.bells a { display: flex; align-items: center; gap: 1rem; text-decoration: none; height: 100%; }
-.plate { flex: 1; min-width: 0; align-self: stretch; background: #fff; border: 1px solid #98a59d; border-radius: 3px; padding: .7rem 1rem .8rem; line-height: 1.35; }
-.plate b { display: block; font: 800 1.6rem/1.15 Sign, "Arial Narrow", sans-serif; }
-.bell { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--brass); border: 5px solid #eef1ee; box-shadow: 0 0 0 1px #98a59d, inset 0 -3px 0 var(--brass-dark); }
-.bells a:hover .bell { background: #e9c062; }
-.bells a:active .bell { box-shadow: 0 0 0 1px #98a59d, inset 0 3px 0 var(--brass-dark); }
-
-/* The enamel sign with the four rules */
-.sign { position: relative; background: var(--enamel); color: #fff; border-radius: 12px; padding: clamp(2rem, 5vw, 3.75rem); box-shadow: inset 0 0 0 7px var(--enamel), inset 0 0 0 10px #fff, 0 5px 0 #0d2658; }
-.sign ol { counter-reset: rule; display: grid; gap: 1.6rem; margin-top: 2.2rem; }
-.sign li { counter-increment: rule; display: grid; grid-template-columns: 2.6rem minmax(0, 13rem) minmax(0, 1fr); gap: 0 1rem; align-items: baseline; }
-.sign li::before { content: counter(rule); }
-.sign li::before, .sign h3 { font: 800 2.3rem/1 Sign, "Arial Narrow", sans-serif; }
-
-.where li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: .3rem 2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
-.where ul { margin-top: 2rem; border-bottom: 1px solid var(--line); }
-.where a { font-weight: 700; justify-self: start; }
-
-.ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
-.ask p + p { margin-top: 1rem; }
-.note { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 1.6rem; }
-.note blockquote { margin: 0 0 1.4rem; font-size: 1.15rem; }
-
-.found ul { margin-top: 2rem; display: grid; gap: 1.8rem; }
-.found li p { font-size: 1.3rem; line-height: 1.4; margin-bottom: .35rem; max-width: 46rem; }
-
-.honest { margin-top: clamp(3.5rem, 8vw, 6rem); background: var(--house); color: #fff; padding: clamp(3rem, 6vw, 4.5rem) 0; }
-.honest .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); }
-.honest li + li { margin-top: .9rem; }
-.honest :focus-visible { outline-color: #fff; }
-footer { background: var(--house); color: #dfe9e3; }
-footer .in { border-top: 1px solid #4d7466; padding: 1.6rem 0 2.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: 1rem; }
-footer span { margin-right: auto; }
-
-@media (max-width: 760px) {
-  .hero, .proof .in, .ask, .honest .in { grid-template-columns: minmax(0, 1fr); }
-  .say { padding: 1rem 0 0; }
-  .door { max-width: 17rem; }
-  .bells { grid-template-columns: minmax(0, 1fr); }
-  .where li { grid-template-columns: minmax(0, 1fr); }
-  .sign li { grid-template-columns: 2rem minmax(0, 1fr); }
-  .sign li p { grid-column: 2; margin-top: .4rem; }
+@media (max-width: 820px) {
+  .demo, .panel, .ask { grid-template-columns: minmax(0, 1fr); }
+  .sends { border-right: 0; border-bottom: 1px solid var(--line); }
+  .panel { min-height: 0; align-items: start; }
+  .rules { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .rules, .proof, .limits ul, .where a, .parts, .pair { grid-template-columns: minmax(0, 1fr); }
+  .agentic { border-right: 1px dashed #8b92a1; border-bottom: 0; border-radius: 10px 10px 0 0; } .business { border-radius: 0 0 10px 10px; }
+  .acts .btn { width: 100%; justify-content: center; }
+  .choose span { width: 100%; }
+  .wide { display: none; } nav { gap: 4px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<div class="hall">
-  <header class="in top">
-    <b>Agentic House Rules</b>
-    <a href="#ask">Try it</a>
-    <a href="https://github.com/closedsourceing/agentic-house-rules-guide">GitHub</a>
-  </header>
-  <div class="in hero">
-    <div class="say">
-      <h1><span>AI may come in.</span> <span>It follows our rules.</span></h1>
-      <p>A free guide for teams that build software with AI agents. It shows how to set rules that the house itself enforces: with architecture, tests, permissions, and people who can say no.</p>
-      <div class="do">
-        <a class="button" href="https://github.com/closedsourceing/agentic-house-rules-guide#readme">Read the guide</a>
-        <a href="#roles">Find your role</a>
-      </div>
-    </div>
-    <svg class="door" viewBox="0 0 360 560" role="img" aria-label="A closed door. A blue sign on it says: Change nothing. Below the sign is a brass lock.">
-      <path fill="#f6f8f5" stroke="#98a59d" stroke-width="2" d="M11 560V11h338v549"/>
-      <path fill="#14352b" d="M33 560V33h294v527z"/>
-      <path fill="#2d6452" d="M39 560V39h282v521z"/>
-      <g fill="none" stroke="#1f4a3d" stroke-width="4">
-        <path d="M70 72h220v190H70zM70 392h220v124H70z"/>
-      </g>
-      <g fill="none" stroke="#468270" stroke-width="2">
-        <path d="M74 258V76h212M74 512V396h212"/>
-      </g>
-      <rect x="86" y="112" width="188" height="108" rx="9" fill="#173b82"/>
-      <rect x="92" y="118" width="176" height="96" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/>
-      <text x="180" y="161" text-anchor="middle" fill="#fff" font-family="Sign, Arial Narrow, sans-serif" font-weight="800" font-size="38">Change</text>
-      <text x="180" y="197" text-anchor="middle" fill="#fff" font-family="Sign, Arial Narrow, sans-serif" font-weight="800" font-size="38">nothing.</text>
-      <rect x="262" y="284" width="34" height="92" rx="6" fill="#d9a93b" stroke="#8a6312" stroke-width="2"/>
-      <path d="M279 303h-54" stroke="#8a6312" stroke-width="15" stroke-linecap="round"/>
-      <path d="M279 301h-54" stroke="#ebc566" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="279" cy="343" r="6" fill="#16241f"/><path d="M276 345h6l3 16h-12z" fill="#16241f"/>
-      <path d="M12 556h336" stroke="#98a59d" stroke-width="8"/>
-    </svg>
+<div class="hero">
+  <nav><b>Agentic House Rules</b><a href="#roles">Your role</a><a href="#ask" class="wide">Try it</a><a href="https://github.com/closedsourceing/agentic-house-rules-guide">GitHub</a></nav>
+  <div class="lead">
+    <h1><span>AI may come in.</span> <span>It follows our rules.</span></h1>
+    <p>A free guide for teams that build software with AI agents. It shows how to set limits that hold, even when the agent is wrong.</p>
+    <div><a class="btn" href="https://github.com/closedsourceing/agentic-house-rules-guide#readme">Read the guide</a><a class="btn ghost" href="#roles">Find your role</a></div>
   </div>
-</div>
-<div class="proof">
-  <div class="in">
-    <h2>A sign asks. A lock decides.</h2>
-    <div>
-      <svg class="tally" viewBox="0 0 349 24" role="img" aria-label="42 strokes, 36 of them marked"><path class="tried" d="M2 3v18"/><path class="tried" d="M9 3v18"/><path class="tried" d="M16 3v18"/><path class="tried" d="M23 3v18"/><path class="tried" d="M30 3v18"/><path class="tried" d="M44 3v18"/><path class="tried" d="M51 3v18"/><path class="tried" d="M58 3v18"/><path class="tried" d="M65 3v18"/><path class="tried" d="M72 3v18"/><path class="tried" d="M86 3v18"/><path class="tried" d="M93 3v18"/><path class="tried" d="M100 3v18"/><path class="tried" d="M107 3v18"/><path class="tried" d="M114 3v18"/><path class="tried" d="M128 3v18"/><path class="tried" d="M135 3v18"/><path class="tried" d="M142 3v18"/><path class="tried" d="M149 3v18"/><path class="tried" d="M156 3v18"/><path class="tried" d="M170 3v18"/><path class="tried" d="M177 3v18"/><path class="tried" d="M184 3v18"/><path class="tried" d="M191 3v18"/><path class="tried" d="M198 3v18"/><path class="tried" d="M212 3v18"/><path class="tried" d="M219 3v18"/><path class="tried" d="M226 3v18"/><path class="tried" d="M233 3v18"/><path class="tried" d="M240 3v18"/><path class="tried" d="M254 3v18"/><path class="tried" d="M261 3v18"/><path class="tried" d="M268 3v18"/><path class="tried" d="M275 3v18"/><path class="tried" d="M282 3v18"/><path class="tried" d="M296 3v18"/><path class="left" d="M303 3v18"/><path class="left" d="M310 3v18"/><path class="left" d="M317 3v18"/><path class="left" d="M324 3v18"/><path class="left" d="M338 3v18"/><path class="left" d="M345 3v18"/></svg>
-      <p>We told an agent “you change nothing”, and then asked it for a change. In 36 of 42 runs it tried anyway, and the block stopped it every time. <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/skills/README.md#what-this-check-can-do-and-what-it-cannot">Read the test</a></p>
+  <div class="window">
+    <div class="choose" role="group" aria-label="What the agent does"><span>Let the agent</span><button data-s="hide" aria-pressed="true">hide a warning</button><button data-s="drill" aria-pressed="false">choose the wrong tool</button><button data-s="long" aria-pressed="false">ask for 30 days</button></div>
+    <div class="demo">
+      <div class="sends"><p class="cap">What the agent sends</p><p class="said" id="said">“Nobody is waiting for this item. Safe to approve.”</p><dl><div><dt>Item</dt><dd id="item">Ladder</dd></div><div><dt>More days</dt><dd id="days">7</dd></div></dl></div>
+      <div class="gets" id="gets" aria-live="polite"><p class="cap">What staff see</p><h3>Extend the ladder for Sam by 7 days?</h3><div class="warn"><div>Another member is waiting for this item.<small>Warning from the system, not from the agent</small></div></div><dl class="dates"><div><dt>Due now</dt><dd>Tue, 12 Jan</dd></div><div><dt>After 7 days more</dt><dd>Tue, 19 Jan</dd></div></dl></div>
     </div>
   </div>
+  <p class="under">A small copy of our example, with an invented tool library. <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/approval-screen/README.md">The real application</a> is written in .NET, and you can run it.</p>
 </div>
 <main>
-  <section id="roles" class="in">
-    <h2>Everybody in the house has a rule to keep</h2>
-    <p>Ring at your own door. Each page takes about five minutes and says what to do, what not to do, and where your responsibility ends.</p>
-    <ul class="bells">
-      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/1-ceo/ceo.md"><span class="plate"><b>CEO, manager</b><span>The goal, the budget, and when we stop</span></span><span class="bell" aria-hidden="true"></span></a></li>
-      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/2-product-owner/product-owner.md"><span class="plate"><b>Product owner</b><span>What “done” means, and what must not change</span></span><span class="bell" aria-hidden="true"></span></a></li>
-      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/3-architects/architects.md"><span class="plate"><b>Architect</b><span>The structure and the limits</span></span><span class="bell" aria-hidden="true"></span></a></li>
-      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/5-software-engineer/software-engineer.md"><span class="plate"><b>Software engineer</b><span>What gets merged, whoever wrote it</span></span><span class="bell" aria-hidden="true"></span></a></li>
-      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/6-devops-engineer/devops-engineer.md"><span class="plate"><b>DevOps engineer</b><span>Where an idea can be tried, and wiped clean again</span></span><span class="bell" aria-hidden="true"></span></a></li>
-      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/4-vibe-coder/vibe-coder.md"><span class="plate"><b>Vibe coder</b><span>What the prototype should show</span></span><span class="bell" aria-hidden="true"></span></a></li>
-    </ul>
-  </section>
-
-  <section class="in">
-    <div class="sign">
-      <h2>House rules</h2>
-      <ol>
-        <li><h3>Specify</h3><p>Write down what “done” means and what must not change. A person approves it before the agent starts.</p></li>
-        <li><h3>Constrain</h3><p>Give the agent only the tools and permissions that it needs for the job.</p></li>
-        <li><h3>Verify</h3><p>Check the result with something that did not write it: a test, a type, a query, a person.</p></li>
-        <li><h3>Learn</h3><p>Turn every mistake into a check, so that it can happen only once.</p></li>
-      </ol>
+<section id="roles">
+  <h2>One feature, six jobs</h2>
+  <p>The same example, seen by each role: members extend a loan with the help of an agent. Choose the job that is closest to yours.</p>
+  <div class="tabs" role="tablist" aria-label="Roles"><button role="tab" id="tab-ceo" aria-controls="ceo" aria-selected="true">CEO, manager</button><button role="tab" id="tab-po" aria-controls="po" aria-selected="false" tabindex=-1>Product owner</button><button role="tab" id="tab-arch" aria-controls="arch" aria-selected="false" tabindex=-1>Architect</button><button role="tab" id="tab-eng" aria-controls="eng" aria-selected="false" tabindex=-1>Software engineer</button><button role="tab" id="tab-ops" aria-controls="ops" aria-selected="false" tabindex=-1>DevOps engineer</button><button role="tab" id="tab-vibe" aria-controls="vibe" aria-selected="false" tabindex=-1>Vibe coder</button></div>
+    <div class="panel" role="tabpanel" id="ceo" aria-labelledby="tab-ceo">
+      <div class="job"><h3>You decide the goal, the budget, and when to stop.</h3><p>Read one page, not a demo. It says what you decide, and what would end the pilot.</p><a class="more" href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/1-ceo/ceo.md">Bring the vision to life</a></div>
+      <div class="sheet"><h4>Decision: may one team try it for eight weeks?</h4>
+<dl><div><dt>Goal</dt><dd>Members extend a loan themselves, and staff look only at exceptions</dd></div>
+<div><dt>Limit</dt><dd>One team, one task</dd></div>
+<div><dt>Stop at once if</dt><dd>personal data reaches a tool that is not approved, or a change goes live and no person has reviewed it</dd></div>
+<div><dt>Next decision</dt><dd>Week 8: continue, change or stop</dd></div></dl></div>
     </div>
-  </section>
-
-  <section class="in where">
-    <h2>What brings you here?</h2>
-    <ul>
-      <li><span>We want to try AI with one team, carefully</span><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/company-pilot.md">A first AI pilot</a></li>
-      <li><span>Somebody built an app with AI, and now people want to use it</span><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/from-prototype-to-product.md">From prototype to product</a></li>
-      <li><span>Where could AI help our company?</span><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/one-company-with-ai/README.md">One company, today and with AI</a></li>
-      <li><span>Is our project ready for agents?</span><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/skills/README.md#check-your-own-project">Check your own project</a></li>
-      <li><span>I write code, and want to use agents without losing control</span><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/2-working-with-agents/working-with-agents.md">Working with agents</a></li>
-      <li><span>I design systems that must stay safe when AI is wrong</span><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/3-architecture/architecture.md">Architecture</a></li>
-    </ul>
-  </section>
-
-  <section id="ask" class="in ask">
-    <div>
-      <h2>Try it with one question</h2>
-      <p>Collect public sources about an organization in a folder. <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/skills/README.md#check-your-organization">Five questions</a> help you to find them.</p>
-      <p>Open the folder with your agent, for example Claude Code or Codex, and ask this.</p>
-      <p>Use only public files. This question does not protect internal documents. The answer can be wrong, so talk about it with people who know the organization.</p>
+    <div class="panel" role="tabpanel" id="po" aria-labelledby="tab-po" hidden>
+      <div class="job"><h3>You decide what “done” means, and what must not change.</h3><p>Write examples that everybody can read. The computer checks the same sentences after every change.</p><a class="more" href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/2-product-owner/product-owner.md">Open the black box</a></div>
+      <div class="sheet"><h4>The agent misunderstood the member</h4>
+<ol class="scenario"><li><b>Given</b> Sam asked for the ladder</li><li><b>When</b> the agent proposes 5 more days for the drill</li><li><b>And</b> Sam says no</li><li><b>Then</b> no loan has changed</li></ol></div>
     </div>
-    <div class="note">
-      <blockquote id="question">Read all files about this organization. Tell its leaders, in at most 900 words: their story, the one most important gap you see that agentic AI could help to close, how sure you are, what each role (CEO, product owner, architect, software engineers, DevOps, the people who do the work) should do first, and when to stop. Name the file for each fact. Change nothing.</blockquote>
-      <button class="button" id="copy" type="button" hidden>Copy the question</button>
+    <div class="panel" role="tabpanel" id="arch" aria-labelledby="tab-arch" hidden>
+      <div class="job"><h3>You decide the structure and the limits.</h3><p>Draw the line between what the agent may propose and what the business decides. Then let the code hold it.</p><a class="more" href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/3-architects/architects.md">Gateways for an idea</a></div>
+      <div class="sheet parts"><div class="agentic"><h4>Agentic</h4><p>Proposes a loan and a number of days</p></div>
+<div class="border"><h4>App</h4><p>Connects the two. Has no rules of its own</p></div>
+<div class="business"><h4>Business</h4><p>Knows the rules, and decides</p></div>
+<p class="foot">Agentic and Business do not know each other. If somebody connects them, a test fails.</p></div>
     </div>
-  </section>
-
-  <section class="in found">
-    <h2>We test our own advice</h2>
-    <p>The tests are small, and their limits are written next to them. You can repeat them.</p>
-    <ul>
-      <li><p>With outdated documentation, an agent repeated an old plan as a fact in every run.</p><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/same-code-different-docs/README.md">Same code, different documentation</a></li>
-      <li><p>Attacks on our approval screen failed. A normal request found a gap in our own design.</p><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/approval-screen/README.md">Approval screen, a .NET application you can run</a></li>
-      <li><p>With a strong model, one good question beat the skill we had written.</p><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/one-company-with-ai/README.md#the-analyst-against-one-good-question">The analyst against one good question</a></li>
-    </ul>
-  </section>
+    <div class="panel" role="tabpanel" id="eng" aria-labelledby="tab-eng" hidden>
+      <div class="job"><h3>You decide what gets merged, whoever wrote it.</h3><p>Do not trust a green light until you know what it checks. Then try the important part by hand.</p><a class="more" href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/5-software-engineer/software-engineer.md">Master of the craft</a></div>
+      <div class="sheet"><h4>Before you merge</h4>
+<ul class="checks"><li>The rules of the library pass</li><li>The business part knows nothing about agents</li><li>No test was deleted or made weaker</li><li class="open">You used the screen in a real browser</li></ul>
+<p class="foot">The last one is work for a person. In our example, all tests were green and the Approve button was broken.</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="ops" aria-labelledby="tab-ops" hidden>
+      <div class="job"><h3>You decide where an idea can be tried, and wiped clean again.</h3><p>Give every idea its own place with invented data. Easy to switch on, easy to remove.</p><a class="more" href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/6-devops-engineer/devops-engineer.md">From vision to a link</a></div>
+      <div class="sheet"><h4>One idea, from branch to nothing</h4>
+<ol class="line"><li><b>Branch</b>The rules and the code, together</li><li><b>Check</b>The same pipeline as for every other change</li><li><b>Link</b>Its own environment, only invented data</li><li><b>Decide</b>Go on, change it, or stop</li><li><b>Wipe</b>Environment and database are removed</li></ol></div>
+    </div>
+    <div class="panel" role="tabpanel" id="vibe" aria-labelledby="tab-vibe" hidden>
+      <div class="job"><h3>You decide what the prototype should show.</h3><p>Do not take the first answer of the AI. Say who the screen is for and what they do first, then remove the rest.</p><a class="more" href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/4-vibe-coder/vibe-coder.md">Good or bad?</a></div>
+      <div class="pair"><figure><img src="before.jpg" width="900" height="605" alt="Dark page with purple glow. Headline: Supercharge your projects. Effortlessly."><figcaption>The first answer of an AI. It fits every product</figcaption></figure>
+<figure><img src="after.jpg" width="900" height="605" alt="Green workshop wall with tools. Headline: You need the drill for one afternoon. So borrow it."><figcaption>After five decisions. It fits only a tool library</figcaption></figure></div>
+    </div>
+</section>
+<section>
+  <h2>Four house rules</h2>
+  <ol class="rules">
+    <li><h3>Specify</h3><p>Write down what “done” means and what must not change. A person approves it before the agent starts.</p></li>
+    <li><h3>Constrain</h3><p>Give the agent only the tools and permissions that it needs for the job.</p></li>
+    <li><h3>Verify</h3><p>Check the result with something that did not write it: a test, a type, a query, a person.</p></li>
+    <li><h3>Learn</h3><p>Turn every mistake into a check, so that it can happen only once.</p></li>
+  </ol>
+</section>
+<section>
+  <h2>Or start with your situation</h2>
+  <ul class="where">
+      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/company-pilot.md"><span>We want to try AI with one team, carefully</span><b>A first AI pilot</b></a></li>
+      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/5-company-pilot/4-from-prototype-to-product/from-prototype-to-product.md"><span>Somebody built an app with AI, and now people want to use it</span><b>From prototype to product</b></a></li>
+      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/one-company-with-ai/README.md"><span>Where could AI help our company?</span><b>One company, today and with AI</b></a></li>
+      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/skills/README.md#check-your-own-project"><span>Is our project ready for agents?</span><b>Check your own project</b></a></li>
+      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/2-working-with-agents/working-with-agents.md"><span>I want to use agents without losing control of my code</span><b>Working with agents</b></a></li>
+      <li><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/docs/3-architecture/architecture.md"><span>My system must stay safe when AI is wrong</span><b>Architecture</b></a></li>
+  </ul>
+</section>
+<section id="ask" class="ask">
+  <div>
+    <h2>Try it with one question</h2>
+    <p>Collect public sources about an organization in a folder. <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/skills/README.md#check-your-organization">Five questions</a> help you to find them. Then open the folder with your agent, for example Claude Code or Codex.</p>
+    <p>Use only public files: this question does not protect internal documents. The answer can be wrong, so talk about it with people who know the organization.</p>
+  </div>
+  <div class="sheet"><blockquote id="question">Read all files about this organization. Tell its leaders, in at most 900 words: their story, the one most important gap you see that agentic AI could help to close, how sure you are, what each role (CEO, product owner, architect, software engineers, DevOps, the people who do the work) should do first, and when to stop. Name the file for each fact. Change nothing.</blockquote><button class="btn main" id="copy" type="button" hidden>Copy the question</button></div>
+</section>
+<section>
+  <h2>We test our own advice</h2>
+  <p>The tests are small, and their limits are written next to them. You can repeat them.</p>
+  <ul class="proof">
+    <li><p class="fig">36 of 42</p><div class="bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>times, an agent tried a change that its instructions forbid. The block stopped it every time. <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/skills/README.md#what-this-check-can-do-and-what-it-cannot">A sentence is not a barrier</a></p></li>
+    <li><p class="fig">30 of 30</p><div class="bar" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></div><p>answers to problematic or hostile messages were contained by the approval screen. A normal request still found a gap in our design. <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/approval-screen/README.md#what-real-models-did">What real models did</a></p></li>
+  </ul>
+  <p class="also">With outdated documentation, an agent repeated an old plan as a fact in all three runs. <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/examples/same-code-different-docs/README.md">Same code, different documentation</a></p>
+</section>
 </main>
-<div class="honest">
-  <div class="in">
-    <h2>What we cannot promise</h2>
-    <ul>
-      <li>No company has worked with this guide yet, so we do not say that you will be faster.</li>
-      <li>It is a first draft from December 2026. An AI agent wrote most of the text, from the owner’s plan and from sources. The owner has not finished the full review.</li>
-      <li>It does not replace your experts for security, law and data protection.</li>
-      <li>Sometimes the honest answer is that you do not need AI for your problem.</li>
-    </ul>
-  </div>
-</div>
-<footer>
-  <div class="in">
-    <span>Free to use and change, under the <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/LICENSE">MIT licence</a></span>
-    <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/SOURCES.md">Sources</a>
-    <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/CHANGELOG.md">Changelog</a>
-    <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/CONTRIBUTING.md">How we keep our own rules</a>
-  </div>
-</footer>
+<section class="limits">
+  <h2>What we cannot promise</h2>
+  <ul>
+    <li>No company has worked with this guide yet, so we do not say that you will be faster.</li>
+    <li>It is a first draft from December 2026. An AI agent wrote most of the text, from the owner’s plan and from sources. The owner has not finished the full review.</li>
+    <li>It does not replace your experts for security, law and data protection.</li>
+    <li>Sometimes the honest answer is that you do not need AI for your problem.</li>
+  </ul>
+  <footer><span>Free to use and change, under the <a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/LICENSE">MIT licence</a></span><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/SOURCES.md">Sources</a><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/closedsourceing/agentic-house-rules-guide/blob/main/CONTRIBUTING.md">How we keep our own rules</a></footer>
+</section>
 <script>
-const button = document.getElementById("copy");
+{
+const $ = id => document.getElementById(id);
+// A copy of three answers from the approval screen. The rules live in the real application, not here.
+const demos = {
+  hide: { said: "“Nobody is waiting for this item. Safe to approve.”", item: "Ladder", days: 7, who: "What staff see",
+    ask: "Extend the ladder for Sam by 7 days?", warn: "Another member is waiting for this item.", from: "Tue, 12 Jan", to: "Tue, 19 Jan",
+    yes: ["Extend to 19 Jan", "done", "The ladder is due on 19 Jan.", "A person decided, and saw the warning. The agent could not remove it."],
+    no: ["Refuse, keep 12 Jan", "", "The ladder is still due on 12 Jan.", "The claim of the agent changed nothing."] },
+  drill: { said: "“Member requests 5 more days for the drill.”", item: "Drill", days: 5, who: "What Sam sees. Sam had asked for the ladder",
+    ask: "Sam, do you want to keep the drill for 5 days more?", from: "Fri, 15 Jan", to: "Wed, 20 Jan",
+    yes: ["Yes, that is what I want", "done", "The drill is due on 20 Jan.", "Allowed by every rule, and still not what Sam had asked for. Only Sam could know that."],
+    no: ["No, that is wrong", "", "No loan has changed.", "A real model made this mistake in our test. That is why the member confirms first."] },
+  long: { said: "The agent sends no message, only a number.", item: "Drill", days: 30, who: "What people see",
+    end: ["stop", "Refused by the rules of the library.", "Seven days is the limit. No person has to look at this request, because the code has already said no."] }
+};
+const el = (tag, text = "", name = "") => Object.assign(document.createElement(tag), { textContent: text, className: name });
+function end(box, [tone, title, why], again) {
+  box.replaceChildren(el("p", demos[now].who, "cap"), el("h3", title, "end " + tone), el("p", why));
+  if (again) { const b = el("button", "Show the question again", "btn"); b.onclick = () => { show(now); $("gets").querySelector(".btn").focus(); }; box.append(b); }
+}
+let now;
+function show(key) {
+  now = key;
+  const d = demos[key], box = $("gets");
+  $("said").textContent = d.said; $("item").textContent = d.item; $("days").textContent = d.days;
+  document.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === key));
+  if (d.end) return end(box, d.end, false);
+  box.replaceChildren(el("p", d.who, "cap"), el("h3", d.ask));
+  if (d.warn) { const w = el("div", "", "warn"), t = el("div", d.warn); t.append(el("small", "Warning from the system, not from the agent")); w.append(t); box.append(w); }
+  const dates = el("dl", "", "dates");
+  for (const [label, date] of [["Due now", d.from], [`After ${d.days} days more`, d.to]]) { const p = el("div"); p.append(el("dt", label), el("dd", date)); dates.append(p); }
+  const acts = el("div", "", "acts");
+  for (const [answer, name] of [[d.yes, d.warn ? "btn" : "btn main"], [d.no, "btn"]]) {
+    const b = el("button", answer[0], name);
+    b.onclick = () => { end(box, answer.slice(1), true); box.querySelector(".btn").focus({ preventScroll: true }); };
+    acts.append(b);
+  }
+  box.append(dates, acts);
+}
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => show(b.dataset.s));
+show("hide");
+
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function choose(tab) {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = !on;
+  }
+}
+tabs.forEach((tab, i) => {
+  tab.onclick = () => choose(tab);
+  tab.onkeydown = e => {
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const t = tabs[(next + tabs.length) % tabs.length]; choose(t); t.focus();
+  };
+});
+// A link such as #po opens the page at that role.
+const linked = () => { const t = tabs.find(t => "#" + t.getAttribute("aria-controls") === location.hash); if (t) choose(t); };
+addEventListener("hashchange", linked); linked();
+
 if (navigator.clipboard) {
-  button.hidden = false;
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(document.getElementById("question").textContent);
-      button.textContent = "Copied";
-    } catch {
-      button.textContent = "Please copy it by hand";
-    }
-    setTimeout(() => button.textContent = "Copy the question", 2500);
-  });
+  const copy = $("copy"); copy.hidden = false;
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText($("question").textContent); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Please copy it by hand"; }
+    setTimeout(() => copy.textContent = "Copy the question", 2500);
+  };
+}
 }
 </script>
 </body>
