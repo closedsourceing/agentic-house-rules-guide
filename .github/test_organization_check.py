@@ -230,7 +230,13 @@ class OutsideTests(unittest.TestCase):
         self.assertIn("fewer people", self.broken("## When to stop\n", "## When to stop\nYou need fewer people.\n"))
 
     def test_too_many_questions(self):
-        self.assertIn("three to five", self.broken("## What only you can answer\n", "## What only you can answer\n" + "1. One more?\n" * 3))
+        self.assertIn("one or two questions", self.broken("## What would change my mind\n", "## What would change my mind\n" + "1. One more?\n" * 2))
+
+    def test_no_question(self):
+        self.assertIn("one or two questions", self.broken(r"(## What would change my mind\n)[\s\S]*", r"\1\nNothing.\n"))
+
+    def test_a_question_whose_answer_changes_nothing(self):
+        self.assertIn("what each answer changes", self.broken(r"(## What would change my mind\n)[\s\S]*", r"\1\n1. Which number of employees is current?\n"))
 
     def test_too_long(self):
         self.assertIn("too long", "; ".join(wrong_outside(OUTSIDE_REPORT + "word " * 900)))

@@ -40,7 +40,7 @@ Brickmoss has no website, because it is invented. A [text file](company/public/w
 
 ## When there are no approved documents
 
-At the start, nobody has approved anything. Then the skill works like an analyst. From public sources, it tells the company [its own story](report-from-outside.md), finds **one gap**, and says who should do what, and when to stop. **It never pretends to know the inside.** Each gap has a label: confirmed by somebody outside, said by the company, or a guess. And it says when it would be wrong.
+At the start, nobody has approved anything. Then the skill works like an analyst. From public sources, it tells the company [its own story](report-from-outside.md), finds **one gap**, and says who should do what, and when to stop. **It never pretends to know the inside.** Each gap has a label: confirmed by somebody outside, said by the company, or a guess. And it says when it would be wrong. At the end, it asks one question, at most two: the answer must change the advice.
 
 **Oakferry Lifts** is the second invented company. It sells and repairs lifts, and builds no software. There is a [website](company-from-outside/public/website.md) and an [annual report](company-from-outside/public/annual-report.md), but [no approved document](company-from-outside/approved-documents.md). This tests five things:
 
@@ -86,6 +86,19 @@ We hid some mistakes in the documents of Brickmoss, because real companies have 
 **The skill does not make the agent smarter.** A normal question found the same facts. The skill makes the report the same every time, so that you can compare and check it.
 
 **The traps were too easy for this model.** We also gave version 1.0.0 all documents, without `prepare.py`, five times with the skill and five times without it. It did not fall for the draft or the old page, and warned about them. We keep the program, because a barrier does not depend on a good day of the model.
+
+### A question must change the advice
+
+Until version 2.0.0, each analysis ended with three to five questions. A reader told us that they were vague and had little to do with the analysis. That was right: the number was fixed, so the agent filled it. Version 2.1.0 asks one question, at most two, and says what we would advise for each answer.
+
+*31 December 2026, `claude-haiku-5-5`, five runs with Oakferry Lifts for each wording:*
+
+| | Passes all checks | Questions |
+|---|---|---|
+| First wording: one or two questions | 4 of 5 | Two each time. The second one was often about a side topic |
+| Second wording, now version 2.1.0: a second question only if it also changes the gap or the first step | 5 of 5 | One each time, always about the gap |
+
+An AI agent read the questions and judged what they are about. The program only counts them, and looks for an "if" for each answer. With Brickmoss, the full report still passed in 5 of 5 runs. We have not tried version 2.1.0 with a stronger model or a real organization.
 
 ### Does the analyst find a real gap?
 

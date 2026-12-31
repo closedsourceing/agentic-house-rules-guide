@@ -2,6 +2,11 @@
 
 What changed for readers, newest version first. How versions work: [CONTRIBUTING.md](CONTRIBUTING.md#versions).
 
+## 0.35.0 - 2026-12-31
+
+- **One question that matters:** the organization check 2.1.0 no longer ends with three to five questions. It asks one, at most two, and says what each answer would change
+- The recorded analysis of Oakferry Lifts is new
+
 ## 0.34.0 - 2026-12-31
 
 - **A website:** what this guide is, a useful piece from each chapter, and the approval screen explained step by step, with three mistakes of an agent to try
